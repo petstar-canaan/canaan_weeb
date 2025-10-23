@@ -1,0 +1,114 @@
+// Normalized translations and language configuration for Canaan
+// Utility dataset kept lean to avoid corrupt characters.
+
+const LOCALES = [
+  "fr",
+  "en",
+  "es",
+  "de",
+  "it",
+  "pt",
+  "ja",
+  "zh-CN",
+  "zh-TW",
+  "fil",
+];
+
+window.LANGUAGE_CONFIG = {
+  locales: LOCALES,
+  labels: {
+    fr: "Français",
+    en: "English",
+    es: "Español",
+    de: "Deutsch",
+    it: "Italiano",
+    pt: "Português",
+    ja: "Japanese",
+    "zh-CN": "??",
+    "zh-TW": "??",
+    fil: "Filipino",
+  },
+};
+
+const stageNames = ["Genius 1", "Genius 2", "Genius 3", "Supreme 1", "Supreme 2", "Supreme 3", "Ultimate"];
+const StageLabels = stageNames.reduce((acc, stage) => {
+  acc[stage] = LOCALES.reduce((localeAcc, lc) => {
+    localeAcc[lc] = stage;
+    return localeAcc;
+  }, {});
+  return acc;
+}, {});
+
+const statKeys = ["HP", "MP", "STR", "CONS", "INT", "SPRT", "DEX", "TOTAL"];
+const StatLabels = statKeys.reduce((acc, key) => {
+  acc[key] = LOCALES.reduce((localeAcc, lc) => {
+    localeAcc[lc] = key;
+    return localeAcc;
+  }, {});
+  return acc;
+}, {});
+
+const StepLabel = {
+  fr: "Étape",
+  en: "Step",
+  es: "Paso",
+  de: "Schritt",
+  it: "Passo",
+  pt: "Etapa",
+};
+
+const UI_TEXT = {
+  fr: {
+    navFusion: "Tables de fusion",
+    navMaps: "Cartes des instances",
+    navMaterials: "Matériaux",
+    navHowToPlay: "Comment jouer",
+    siteTitle: "Atlas des Fusions de Canaan",
+    heroTitle: "Maîtrisez vos familiers et l'univers de Canaan",
+    heroSubtitle: "Tables de fusion précises et outils multilingues pour chaque aventurier.",
+    fusionHeading: "Planificateur de fusion",
+    fusionDescription: "Choisissez un familier pour explorer chaque palier avec des statistiques fidèles.",
+    noResults: "Aucun familier ne correspond à votre recherche.",
+    expandHint: "Cliquez pour afficher les valeurs détaillées de fusion.",
+    searchPlaceholder: "Rechercher un familier...",
+    mapsHeading: "Cartes des instances",
+    mapsDescription: "Consultez les tracés et lieux clés des donjons de Canaan.",
+    mapsOpenButton: "Ouvrir la carte",
+    mapsCloseButton: "Fermer la carte",
+  },
+  en: {
+    navFusion: "Fusion Tables",
+    navMaps: "Instance Maps",
+    navMaterials: "Materials",
+    navHowToPlay: "How to Play",
+    siteTitle: "Canaan Fusion Atlas",
+    heroTitle: "Master your pets and the world of Canaan",
+    heroSubtitle: "Accurate fusion tables and multilingual tools for every adventurer.",
+    fusionHeading: "Fusion Planner",
+    fusionDescription: "Select a pet to inspect every fusion stage with game-accurate stats.",
+    noResults: "No pet matches your search.",
+    expandHint: "Click to reveal detailed fusion values.",
+    searchPlaceholder: "Search for a pet...",
+    mapsHeading: "Instance and dungeon maps",
+    mapsDescription: "Explore layouts and key locations for Canaan dungeons.",
+    mapsOpenButton: "Open maps",
+    mapsCloseButton: "Close maps",
+  },
+};
+
+LOCALES.forEach((lc) => {
+  if (!UI_TEXT[lc]) UI_TEXT[lc] = {};
+  if (lc !== "en") { UI_TEXT[lc] = Object.assign({}, UI_TEXT.en, UI_TEXT[lc]); }
+});
+
+(function bootstrapTranslations() {
+  window.TRANSLATION_RESOURCES = Object.assign({}, window.TRANSLATION_RESOURCES || {});
+  const resources = window.TRANSLATION_RESOURCES;
+  resources.uiText = Object.assign({}, UI_TEXT, resources.uiText || {});
+  resources.stageLabels = Object.assign({}, StageLabels, resources.stageLabels || {});
+  resources.statLabels = Object.assign({}, StatLabels, resources.statLabels || {});
+  resources.stepLabel = Object.assign({}, StepLabel, resources.stepLabel || {});
+})();
+
+
+

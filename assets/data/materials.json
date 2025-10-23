@@ -1,0 +1,235 @@
+{
+  "materials": {
+    "leather": {
+      "icon": "assets/images/materials/leather.png",
+      "translations": {
+        "en": "Leather"
+      }
+    },
+    "cloth": {
+      "icon": "assets/images/materials/cloth.png",
+      "translations": {
+        "en": "Cloth"
+      }
+    },
+    "diamond": {
+      "icon": "assets/images/materials/diamond.png",
+      "translations": {
+        "en": "Diamond"
+      }
+    },
+    "ruby": {
+      "icon": "assets/images/materials/ruby.png",
+      "translations": {
+        "en": "Ruby"
+      }
+    },
+    "crystal": {
+      "icon": "assets/images/materials/crystal.png",
+      "translations": {
+        "en": "Crystal"
+      }
+    },
+    "white_pearl": {
+      "icon": "assets/images/materials/white_pearl.png",
+      "translations": {
+        "en": "White Pearl"
+      }
+    },
+    "iron": {
+      "icon": "assets/images/materials/iron.png",
+      "translations": {
+        "en": "Iron"
+      }
+    },
+    "bronze": {
+      "icon": "assets/images/materials/bronze.png",
+      "translations": {
+        "en": "Bronze"
+      }
+    },
+    "meteoric_metal": {
+      "icon": "assets/images/materials/meteoric_metal.png",
+      "translations": {
+        "en": "Meteoric Metal"
+      }
+    },
+    "silver": {
+      "icon": "assets/images/materials/silver.png",
+      "translations": {
+        "en": "Silver"
+      }
+    },
+    "gold": {
+      "icon": "assets/images/materials/gold.png",
+      "translations": {
+        "en": "Gold"
+      }
+    },
+    "divine_stone": {
+      "icon": "assets/images/materials/divine_stone.png",
+      "translations": {
+        "en": "Divine Stone"
+      }
+    },
+    "beryl": {
+      "icon": "assets/images/materials/beryl.png",
+      "translations": {
+        "en": "Beryl"
+      }
+    },
+    "magic_cloth": {
+      "icon": "assets/images/materials/magic_cloth.png",
+      "translations": {
+        "en": "Magic Cloth"
+      }
+    },
+    "black_pearl": {
+      "icon": "assets/images/materials/black_pearl.png",
+      "translations": {
+        "en": "Black Pearl"
+      }
+    },
+    "dragon_whisker": {
+      "icon": "assets/images/materials/dragon_whisker.png",
+      "translations": {
+        "en": "Dragon Whisker"
+      }
+    },
+    "jade": {
+      "icon": "assets/images/materials/jade.png",
+      "translations": {
+        "en": "Jade"
+      }
+    },
+    "magic_branch": {
+      "icon": "assets/images/materials/magic_branch.png",
+      "translations": {
+        "en": "Magic Branch"
+      }
+    },
+    "silk": {
+      "icon": "assets/images/materials/silk.png",
+      "translations": {
+        "en": "Silk"
+      }
+    },
+    "dark_jade": {
+      "icon": "assets/images/materials/dark_jade.png",
+      "translations": {
+        "en": "Dark Jade"
+      }
+    },
+    "rama_wood": {
+      "icon": "assets/images/materials/rama_wood.png",
+      "translations": {
+        "en": "Rama Wood"
+      }
+    }
+  },
+  "cities": {
+    "Karugarner": {
+      "level": 10
+    },
+    "Goradora": {
+      "level": 30
+    },
+    "Kazan": {
+      "level": 30
+    },
+    "Felyas": {
+      "level": 50
+    },
+    "Kartal Peninsula": {
+      "level": 50
+    },
+    "Helven": {
+      "level": 50
+    }
+  },
+  "availability": {
+    "leather": [
+      "Karugarner",
+      "Goradora",
+      "Kartal Peninsula"
+    ],
+    "cloth": [
+      "Karugarner",
+      "Goradora",
+      "Felyas"
+    ],
+    "diamond": [
+      "Goradora",
+      "Kartal Peninsula"
+    ],
+    "ruby": [
+      "Goradora",
+      "Helven"
+    ],
+    "crystal": [
+      "Kazan",
+      "Helven"
+    ],
+    "white_pearl": [
+      "Goradora",
+      "Helven"
+    ],
+    "iron": [
+      "Karugarner",
+      "Kazan"
+    ],
+    "bronze": [
+      "Karugarner",
+      "Kazan"
+    ],
+    "meteoric_metal": [
+      "Karugarner",
+      "Felyas"
+    ],
+    "silver": [
+      "Felyas"
+    ],
+    "gold": [
+      "Kartal Peninsula"
+    ],
+    "divine_stone": [
+      "Helven"
+    ],
+    "beryl": [
+      "Goradora",
+      "Kazan"
+    ],
+    "magic_cloth": [
+      "Karugarner",
+      "Goradora",
+      "Kartal Peninsula"
+    ],
+    "black_pearl": [
+      "Karugarner",
+      "Helven"
+    ],
+    "dragon_whisker": [
+      "Karugarner",
+      "Kartal Peninsula"
+    ],
+    "jade": [
+      "Felyas"
+    ],
+    "magic_branch": [
+      "Karugarner",
+      "Felyas",
+      "Helven"
+    ],
+    "silk": [
+      "Karugarner",
+      "Kazan"
+    ],
+    "dark_jade": [
+      "Goradora",
+      "Felyas"
+    ],
+    "rama_wood": [
+      "Kazan"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="pageTitleMaterials">Matériaux – Canaan</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon_192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon_192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="side-nav">
+  <a href="index.html" class="brand-link">
+    <div class="brand">
+      <img src="assets/images/logo.png" alt="Canaan logo" class="brand-icon">
+      <span class="brand-mark">CANAAN</span>
+    </div>
+  </a>
+  <nav class="nav-links">
+    <a href="fusion.html" class="nav-link" data-i18n="navFusion">Tables de fusion</a>
+    <a href="maps.html" class="nav-link" data-i18n="navMaps">Cartes des instances</a>
+    <a href="materials.html" class="nav-link is-active" data-i18n="navMaterials">Mat&eacute;riaux</a>
+    <a href="comment_jouer.html" class="nav-link" data-i18n="navHowToPlay">Comment jouer</a>
+  </nav>
+</aside>
+      <main class="main-area">
+        <header class="top-bar">
+          <div class="top-left">
+            <span class="site-title" data-i18n="headerMaterials">Matériaux</span>
+          </div>
+          <div class="top-right">
+            <div class="language-switcher" id="language-switcher">
+              <button type="button" class="language-current" id="language-current">
+                <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau français" />
+                <span class="label">Français</span>
+                <span class="chevron">&#x25BE;</span>
+              </button>
+              <ul class="language-options" id="language-options"></ul>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero hero--compact">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 id="materials-heading" data-i18n="materialsHeading">Matériaux récoltables</h1>
+            <p id="materials-description" data-i18n="materialsDescription">Tableau des ressources récoltables par ville avec restrictions de niveau.</p>
+          </div>
+        </section>
+
+        <section class="materials-section">
+          <div id="materials-matrix"></div>
+        </section>
+      </main>
+    </div>
+    <!-- Order matters -->
+    <script src="assets/js/translations.js?v=20251023" defer></script>
+    <script src="assets/js/pet-data.js" defer></script>
+    <script src="assets/js/app.js?v=20251023" defer></script>
+    <script src="assets/js/materials.js?v=20251023" defer></script>
+  </body>
+</html>
+
+
+
+
+
+

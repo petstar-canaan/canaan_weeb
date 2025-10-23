@@ -1,0 +1,90 @@
+{
+  "es": {
+    "navFusion": "Mesas de fusión",
+    "siteTitle": "Atlas de fusión de Canaán",
+    "heroTitle": "Domina cada fusión de mascotas",
+    "heroSubtitle": "Explore los valores de crecimiento oficiales desde Genius hasta Ultimate y planifique su compañero perfecto.",
+    "fusionHeading": "Planificador de fusión",
+    "fusionDescription": "Selecciona una mascota para inspeccionar cada etapa de fusión con estadísticas limpias y precisas del juego.",
+    "noResults": "Ninguna mascota coincide con tu búsqueda.",
+    "expandHint": "Haga clic para revelar valores de fusión detallados.",
+    "searchPlaceholder": "Busca una mascota..."
+  },
+  "it": {
+    "navFusion": "Tabelle di fusione",
+    "siteTitle": "Atlante della fusione Canaan",
+    "heroTitle": "Padroneggia ogni fusione di animali domestici",
+    "heroSubtitle": "Sfoglia i valori di crescita ufficiali da Genius a Ultimate e pianifica il tuo compagno perfetto.",
+    "fusionHeading": "Pianificatore di fusione",
+    "fusionDescription": "Seleziona un animale domestico per ispezionare ogni fase della fusione con statistiche pulite e accurate per il gioco.",
+    "noResults": "Nessun animale domestico corrisponde alla tua ricerca.",
+    "expandHint": "Fare clic per visualizzare i valori di fusione dettagliati.",
+    "searchPlaceholder": "Cerca un animale domestico..."
+  },
+  "de": {
+    "navFusion": "Fusionstische",
+    "siteTitle": "Kanaan-Fusionsatlas",
+    "heroTitle": "Meistere jede Haustierfusion",
+    "heroSubtitle": "Durchsuchen Sie die offiziellen Wachstumswerte von Genius bis Ultimate und planen Sie Ihren perfekten Begleiter.",
+    "fusionHeading": "Fusionsplaner",
+    "fusionDescription": "Wählen Sie ein Haustier aus, um jede Fusionsphase mit klaren, spielgenauen Statistiken zu inspizieren.",
+    "noResults": "Kein Haustier entspricht Ihrer Suche.",
+    "expandHint": "Klicken Sie hier, um detaillierte Fusionswerte anzuzeigen.",
+    "searchPlaceholder": "Suche nach einem Haustier..."
+  },
+  "pt": {
+    "navFusion": "Tabelas de fusão",
+    "siteTitle": "Atlas de fusão de Canaã",
+    "heroTitle": "Domine cada fusão de animais de estimação",
+    "heroSubtitle": "Navegue pelos valores oficiais de crescimento, do Genius ao Ultimate, e planeje seu companheiro perfeito.",
+    "fusionHeading": "Planejador de fusão",
+    "fusionDescription": "Selecione um animal de estimação para inspecionar cada estágio de fusão com estatísticas limpas e precisas do jogo.",
+    "noResults": "Nenhum animal de estimação corresponde à sua pesquisa.",
+    "expandHint": "Clique para revelar valores de fusão detalhados.",
+    "searchPlaceholder": "Procure um animal de estimação..."
+  },
+  "ja": {
+    "navFusion": "フュージョンテーブル",
+    "siteTitle": "カナン フュージョン アトラス",
+    "heroTitle": "すべてのペットの融合をマスターする",
+    "heroSubtitle": "Genius から Ultimate までの公式の成長値を参照し、完璧な相棒を計画しましょう。",
+    "fusionHeading": "フュージョンプランナー",
+    "fusionDescription": "ペットを選択すると、クリーンでゲームに正確な統計情報ですべての融合ステージを検査できます。",
+    "noResults": "検索に一致するペットはありません。",
+    "expandHint": "クリックすると詳細な融合値が表示されます。",
+    "searchPlaceholder": "ペットを探して…"
+  },
+  "zh-CN": {
+    "navFusion": "融合桌",
+    "siteTitle": "迦南融合图集",
+    "heroTitle": "掌握每种宠物融合",
+    "heroSubtitle": "浏览从天才到终极的官方成长值，并规划您的完美伴侣。",
+    "fusionHeading": "融合规划师",
+    "fusionDescription": "选择一只宠物来检查每个融合阶段，并提供干净、游戏准确的统计数据。",
+    "noResults": "没有宠物符合您的搜索。",
+    "expandHint": "单击可显示详细的融合值。",
+    "searchPlaceholder": "寻找宠物..."
+  },
+  "zh-TW": {
+    "navFusion": "融合桌",
+    "siteTitle": "迦南融合圖集",
+    "heroTitle": "掌握每種寵物融合",
+    "heroSubtitle": "瀏覽從天才到終極的官方成長值，並規劃您的完美伴侶。",
+    "fusionHeading": "融合規劃師",
+    "fusionDescription": "選擇一隻寵物來檢查每個融合階段，並提供乾淨、遊戲準確的統計數據。",
+    "noResults": "沒有寵物符合您的搜索。",
+    "expandHint": "單擊可顯示詳細的融合值。",
+    "searchPlaceholder": "尋找寵物..."
+  },
+  "tl": {
+    "navFusion": "Mga talahanayan ng fusion",
+    "siteTitle": "Canaan Fusion Atlas",
+    "heroTitle": "Master ang bawat fusion ng alagang hayop",
+    "heroSubtitle": "Mag -browse ng mga opisyal na halaga ng paglago mula sa henyo hanggang sa panghuli at planuhin ang iyong perpektong kasama.",
+    "fusionHeading": "Fusion Planner",
+    "fusionDescription": "Pumili ng isang alagang hayop upang siyasatin ang bawat yugto ng pagsasanib na may malinis, tumpak na istatistika ng laro.",
+    "noResults": "Walang alagang hayop na tumutugma sa iyong paghahanap.",
+    "expandHint": "Mag -click upang ipakita ang detalyadong mga halaga ng pagsasanib.",
+    "searchPlaceholder": "Maghanap para sa isang alagang hayop ..."
+  }
+}

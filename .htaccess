@@ -1,0 +1,17 @@
+# Force UTF-8 for all text assets
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .htm .js .css .json .svg .txt
+
+<IfModule mod_mime.c>
+  AddType "text/javascript; charset=UTF-8" .js
+  AddType "text/css; charset=UTF-8" .css
+  AddType "application/json; charset=UTF-8" .json
+  AddType "image/svg+xml; charset=UTF-8" .svg
+</IfModule>
+
+# Prevent proxies from serving stale assets
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|html|json)$">
+    Header set Content-Type "%{CONTENT_TYPE}e; charset=UTF-8" env=CONTENT_TYPE
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comment jouer • Canaan</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script defer src="assets/js/translations.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <link rel="icon" href="assets/images/favicon.png" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0b0b0b" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="side-nav">
+  <a href="index.html" class="brand-link">
+    <div class="brand">
+      <img src="assets/images/logo.png" alt="Canaan logo" class="brand-icon">
+      <span class="brand-mark">CANAAN</span>
+    </div>
+  </a>
+  <nav class="nav-links">
+    <a href="fusion.html" class="nav-link" data-i18n="navFusion">Tables de fusion</a>
+    <a href="maps.html" class="nav-link" data-i18n="navMaps">Cartes des instances</a>
+    <a href="materials.html" class="nav-link" data-i18n="navMaterials">Mat&eacute;riaux</a>
+    <a href="comment_jouer.html" class="nav-link is-active" data-i18n="navHowToPlay">Comment jouer</a>
+  </nav>
+</aside>
+
+    <main class="main-area">
+      <header class="top-bar">
+  <div class="top-left">
+    <span class="site-title" data-i18n="siteTitle">Atlas des Fusions de Canaan</span>
+  </div>
+  <div class="top-right">
+    <div class="language-switcher" id="language-switcher">
+      <button type="button" class="language-current" id="language-current">
+        <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau français" />
+        <span class="label">Français</span>
+        <span class="chevron">&#x25BE;</span>
+      </button>
+      <ul class="language-options" id="language-options"></ul>
+    </div>
+  </div>
+</header>
+
+      <section class="how-to-play">
+        <div class="section-header">
+          <h2 data-i18n="navHowToPlay">Comment jouer</h2>
+          <p>Section à venir – tu pourras y insérer les tutoriels et conseils pour les nouveaux joueurs.</p>
+        </div>
+        <div class="how-to-play__card">
+          <p>Ajoute ici tes guides, astuces ou vidéos lorsque tu seras prêt.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
