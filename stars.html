@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="pageTitleStars">Étoiles d'équipement – Canaan</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251031">
+    <link rel="stylesheet" href="assets/css/stars.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon_192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon_192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="side-nav">
+        <a href="index.html" class="brand-link">
+          <div class="brand">
+            <img src="assets/images/logo.png" alt="Canaan logo" class="brand-icon">
+            <span class="brand-mark">CANAAN</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="fusion.html" class="nav-link" data-i18n="navFusion">Tables de fusion</a>
+          <a href="maps.html" class="nav-link" data-i18n="navMaps">Cartes des instances</a>
+          <a href="materials.html" class="nav-link" data-i18n="navMaterials">Mat&eacute;riaux</a>
+          <a href="fusion-sim.html" class="nav-link" data-i18n="navFusionSim">Simulation de Fusion</a>
+          <a href="comment_jouer.html" class="nav-link" data-i18n="navHowToPlay">Comment jouer</a>
+        </nav>
+      </aside>
+      <main class="main-area">
+        <header class="top-bar">
+          <div class="top-left">
+            <span class="site-title" data-i18n="headerStars">Étoiles d'équipement</span>
+          </div>
+          <div class="top-right">
+            <div class="language-switcher" id="language-switcher">
+              <button type="button" class="language-current" id="language-current">
+                <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau fran&ccedil;ais" />
+                <span class="label">Fran&ccedil;ais</span>
+                <span class="chevron">&#x25BE;</span>
+              </button>
+              <ul class="language-options" id="language-options"></ul>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero hero--compact">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 data-i18n="starsHeading">Étoiles d'équipement</h1>
+            <p data-i18n="starsDescription">Table des chances de réussite et multiplicateurs, triable et exportable.</p>
+          </div>
+        </section>
+
+        <section class="stars-section">
+          <div class="table-card">
+            <div class="table-actions">
+              <div class="btn-group">
+                <button class="btn" id="btn-download-csv" data-i18n="downloadCSV">Télécharger CSV</button>
+                <button class="btn" id="btn-download-xls" data-i18n="downloadExcel">Télécharger Excel</button>
+              </div>
+            </div>
+            <div class="table-scroller">
+              <table id="stars-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th data-key="from" data-i18n="starsColFromTo">De → À</th>
+                    <th data-key="success" data-i18n="starsColSuccess">Réussite %</th>
+                    <th data-key="multiplier" data-i18n="starsColMultiplier">Multiplicateur</th>
+                  </tr>
+                </thead>
+                <tbody id="stars-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/js/translations.js?v=20251035" defer></script>
+    <script src="assets/js/pet-data.js" defer></script>
+    <script src="assets/js/app-fixed.js?v=20251031" defer></script>
+    <script src="assets/js/stars.js?v=20251030" defer></script>
+  </body>
+</html>

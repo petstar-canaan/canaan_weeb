@@ -1,6 +1,21 @@
 // Normalized translations and language configuration for Canaan
 // Utility dataset kept lean to avoid corrupt characters.
 
+// Initialize language from localStorage on page load BEFORE anything else
+(function initLang(){
+  try {
+    const htmlDefault = (document.documentElement && document.documentElement.getAttribute('lang')) || 'en';
+    const saved = (function(){ try { return localStorage.getItem('canaan:lang'); } catch(_) { return null; } })();
+    const lang = saved || htmlDefault || 'en';
+    window.currentLang = lang;
+    try { document.documentElement.setAttribute('lang', lang); } catch(_) {}
+    if (!saved) { try { localStorage.setItem('canaan:lang', lang); } catch(_) {} }
+    try { document.dispatchEvent(new Event('lang:changed')); } catch(_) {}
+  } catch(_) {
+    window.currentLang = 'en';
+  }
+})();
+
 // Keep language badge in sync when language changes
 try {
   document.addEventListener('lang:changed', function(){
@@ -85,11 +100,51 @@ const UI_TEXT = {
     navMaps: "Cartes des instances",
     navMaterials: "Matériaux",
     navHowToPlay: "Comment jouer",
+    navFusionSim: "Simulation de Fusion",
+    navStars: "Étoiles d'équipement",
+    navStarSim: "Simulation d'étoiles",
+    headerStars: "Étoiles d'équipement",
+    headerStarSim: "Simulation d'étoiles",
+    pageTitleStars: "Étoiles d'équipement – Canaan",
+    pageTitleStarSim: "Simulation d'étoiles – Canaan",
+    starsHeading: "Étoiles d'équipement",
+    starsDescription: "Table des chances de réussite et multiplicateurs, triable et exportable.",
+    starsColFromTo: "De → À",
+    starsColSuccess: "Réussite %",
+    starsColMultiplier: "Multiplicateur",
+    downloadCSV: "Télécharger CSV",
+    downloadExcel: "Télécharger Excel",
+    // Star simulation labels
+    starSimHeading: "Simulation d'étoiles",
+    starSimDescription: "Lancez des séries d'améliorations avec taux de réussite et coûts configurables. Exportez les résultats.",
+    startStar: "Étoile de départ",
+    upgradesCount: "Nombre d'améliorations",
+    costPerUpgrade: "Coût par amélioration",
+    useDefaultRates: "Utiliser le taux par palier (table)",
+    customRate: "Taux personnalisé (%)",
+    runSimulation: "Lancer",
+    clearResults: "Réinitialiser",
+    colUpgrade: "#",
+    colFromStar: "De",
+    colToStar: "À",
+    colSuccessPct: "Réussite %",
+    colMultiplier: "Multiplicateur",
+    colResult: "Résultat",
+    // Action bar labels
+    actionHome: "Accueil",
+    actionStars: "Données Étoiles",
+    actionStarSim: "Simulation Étoiles",
+    actionFusionSim: "Simulation de Fusion",
+    actionDonate: "Faire un don",
+    headerFusionSim: "Simulation de fusion",
+    pageTitleFusionSim: "Simulation de fusion – Canaan",
     headerHome: "Accueil",
     headerFusion: "Tables de fusion",
     headerMaps: "Cartes des instances",
     headerMaterials: "Matériaux",
     headerHowToPlay: "Comment jouer",
+    headerDonate: "Soutenir le créateur",
+    pageTitleDonate: "Soutenir le créateur – Canaan",
     siteTitle: "CANAAN",
     heroTitle: "Bienvenue dans l'univers de Canaan Online / Pet Forest / Pet Star",
     heroSubtitle: "Découvrez l'un des MMORPG les plus attachants de sa génération : lancez-vous dans une aventure unique où vous capturez, entraînez et évoluez aux côtés de vos \"pets\", explorez des îles mystérieuses, affrontez donjons et ennemis redoutables, collaborez ou entrez en duel dans un monde en perpétuelle quête.",
@@ -136,17 +191,108 @@ const UI_TEXT = {
     materialsLocations: "Villes de récolte",
     materialsNoLocation: "Aucune ville renseignée",
     materialsLevel: "Niveau",
+    // Libellés page Simulation de Fusion
+    fusionSimTitle: "Simulation de Fusion",
+    fusionSimDescription: "Reproduit l'interface de fusion du jeu pour simuler les probabilités, coûts et résultats (aucune ressource consommée).",
+    fusionRate: "Taux de réussite",
+    fusionButton: "Fusionner",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "Réinitialiser",
+    exportButton: "Télécharger les résultats",
+    exportFormat: "Format",
+    attempts: "Tentatives",
+    successes: "Réussites",
+    failures: "Échecs",
+    globalRate: "Taux global",
+    unitCost: "Coût unitaire",
+    totalCost: "Coût total",
+    resultSuccess: "Félicitations, fusion réussie !",
+    resultFailure: "Oups, échec !",
+    resultGoodLuck: "Bonne chance !",
+    integrationButton: "Intégration",
+    exitButton: "Quitter",
+    cancelButton: "Annuler",
+    totalAttempts: "Total tentatives",
+    totalSuccesses: "Total réussites",
+    totalFailures: "Total échecs",
+    globalRateShort: "Taux global",
+    // Fusion results table
+    fusionColAttempt: "#",
+    fusionColResult: "Résultat",
+    fusionColChance: "Chance choisie",
+    fusionColCostPerTry: "Coût/essai",
+    fusionColTotalCost: "Coût total",
+    fusionSummary: "Récapitulatif",
+    materialIntegration: "Intégration de matériau",
+    resultSuccessShort: "Réussite",
+    resultFailureShort: "Échec",
+    useMemoryStone: "Utiliser une pierre de mémoire",
+    // Page donate
+    donateTitle: "Soutenir le créateur",
+    donateIntro: "Ce site est entièrement développé et maintenu par un seul joueur, <strong>Artanis</strong>. (Personnages secondaires : Kerigann, Raynor, Elarion, Morvek).",
+    donateCall: "Je suis un joueur free-to-play et j'ai créé cet outil pour aider la communauté. Vous pouvez profiter de ce site sans aucune publicité afin de :",
+    donateList1: "Faire les meilleures simulations de fusion pour en estimer le prix total.",
+    donateList2: "Utiliser les simulations d'étoiles d'équipement (avec ou sans pierres de mémoire).",
+    donateList3: "Profiter des traductions dans la langue qui vous convient le mieux.",
+    donateOption1Title: "Option 1 : Dons en jeu",
+    donateOption1Text: "Si vous souhaitez me faire un don en objets ou en pièces d'or directement dans le jeu, ce sera avec grand plaisir de recevoir quelques petits cadeaux en remerciement.",
+    donateOption2Title: "Option 2 : Soutien via PayPal",
+    donateOption2Text: "Si vous préférez, voici mon lien PayPal. Même quelques centimes seront toujours pris avec plaisir et m'aideront à maintenir le site.",
+    donatePayPalBtnText: "Mon PayPalMe : https://paypal.me/david686868",
+    donateOption3Title: "Option 3 : Idées et Contact",
+    donateOption3Text: "Si vous avez des idées supplémentaires pour le site, n'hésitez pas à m'envoyer un mail sur le jeu (au nom d'Artanis). J'envisagerai d'implémenter certaines choses si elles sont pertinentes.",
+    donateThanks: "Merci à tous et profitez bien du site !",
   },
   en: {
     navFusion: "Fusion Tables",
     navMaps: "Instance Maps",
     navMaterials: "Materials",
     navHowToPlay: "How to Play",
+    navFusionSim: "Fusion Simulation",
+    // Action bar labels
+    actionHome: "Home",
+    actionStars: "Stars Data",
+    actionStarSim: "Stars Simulation",
+    actionFusionSim: "Fusion Simulation",
+    actionDonate: "Donate",
+    navStars: "Equipment Stars",
+    navStarSim: "Star Simulation",
+    headerStars: "Equipment Stars",
+    headerStarSim: "Star Simulation",
+    pageTitleStars: "Equipment Stars – Canaan",
+    pageTitleStarSim: "Star Simulation – Canaan",
+    starsHeading: "Equipment Stars",
+    starsDescription: "Success chances and multipliers, sortable and exportable.",
+    starsColFromTo: "从 → 到",
+    starsColSuccess: "Success %",
+    starsColMultiplier: "Multiplier",
+    downloadCSV: "Download CSV",
+    downloadExcel: "Download Excel",
+    starSimHeading: "Star Simulation",
+    starSimDescription: "Run upgrade series with configurable success rates and costs. Export results.",
+    startStar: "Start star",
+    upgradesCount: "Upgrades count",
+    costPerUpgrade: "Cost per upgrade",
+    useDefaultRates: "Use per-tier success rate (table)",
+    customRate: "Custom rate (%)",
+    runSimulation: "Run",
+    clearResults: "Reset",
+    colUpgrade: "#",
+    colFromStar: "From",
+    colToStar: "To",
+    colSuccessPct: "Success %",
+    colMultiplier: "Multiplier",
+    colResult: "Result",
+    headerFusionSim: "Fusion Simulation",
+    pageTitleFusionSim: "Fusion Simulation – Canaan",
     headerHome: "Home",
     headerFusion: "Fusion Tables",
     headerMaps: "Instance Maps",
     headerMaterials: "Materials",
     headerHowToPlay: "How to Play",
+    headerDonate: "Support the creator",
+    pageTitleDonate: "Support the creator – Canaan",
     siteTitle: "CANAAN",
     heroTitle: "Welcome to the world of Canaan Online / Pet Forest / Pet Star",
     heroSubtitle: "Discover one of the most charming MMORPGs of its era: capture, train and evolve alongside your pets, explore mysterious islands, face dungeons and fierce enemies, team up or duel in a world always full of quests.",
@@ -193,12 +339,67 @@ const UI_TEXT = {
     materialsLocations: "Gathering cities",
     materialsNoLocation: "No city listed",
     materialsLevel: "Level",
+    // Fusion Simulation labels
+    fusionSimTitle: "Fusion Simulation",
+    fusionSimDescription: "Recreates the in-game fusion panel to simulate probabilities, costs and outcomes (no resources consumed).",
+    fusionRate: "Success Rate",
+    fusionButton: "Fuse",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "Reset",
+    exportButton: "Download results",
+    exportFormat: "Format",
+    attempts: "Attempts",
+    successes: "Successes",
+    failures: "Failures",
+    globalRate: "Global rate",
+    unitCost: "Unit cost",
+    totalCost: "Total cost",
+    resultSuccess: "Congrats, fusion succeeded!",
+    resultFailure: "Oops, failed!",
+    resultGoodLuck: "Good luck!",
+    integrationButton: "Integration",
+    exitButton: "Exit",
+    cancelButton: "Cancel",
+    totalAttempts: "Total attempts",
+    totalSuccesses: "Total successes",
+    totalFailures: "Total failures",
+    globalRateShort: "Global rate",
+    // Fusion results table
+    fusionColAttempt: "#",
+    fusionColResult: "Result",
+    fusionColChance: "Chosen chance",
+    fusionColCostPerTry: "Cost/try",
+    fusionColTotalCost: "Total cost",
+    fusionSummary: "Summary",
+    materialIntegration: "Material integration",
+    resultSuccessShort: "Success",
+    resultFailureShort: "Fail",
+    useMemoryStone: "Use Memory Stone",
+    // Page donate
+    donateTitle: "Support the creator",
+    donateIntro: "This site is entirely developed and maintained by a single player, <strong>Artanis</strong>. (Secondary characters: Kerigann, Raynor, Elarion, Morvek).",
+    donateCall: "I'm a free-to-play player and I created this tool to help the community. You can enjoy this site without any ads to:",
+    donateList1: "Run fusion simulations to estimate total costs.",
+    donateList2: "Use equipment star simulations (with or without memory stones).",
+    donateList3: "Enjoy translations in your preferred language.",
+    donateOption1Title: "Option 1: In-game donations",
+    donateOption1Text: "If you'd like to donate items or gold directly in the game, I'll be happy to receive small gifts as thanks.",
+    donateOption2Title: "Option 2: Support via PayPal",
+    donateOption2Text: "If you prefer, here's my PayPal link. Even a few cents will help me maintain the site.",
+    donatePayPalBtnText: "My PayPalMe: https://paypal.me/david686868",
+    donateOption3Title: "Option 3: Ideas and Contact",
+    donateOption3Text: "If you have additional ideas for the site, feel free to send me an in-game mail (character name: Artanis). I'll consider implementing relevant suggestions.",
+    donateThanks: "Thanks to all and enjoy the site!",
   },
   es: {
     navFusion: "Mesas de fusión",
     navMaps: "Mapas de instancias",
     navMaterials: "Materiales",
     navHowToPlay: "Cómo jugar",
+    navFusionSim: "Simulación de Fusión",
+    headerFusionSim: "Simulación de fusión",
+    pageTitleFusionSim: "Simulación de fusión – Canaan",
     headerHome: "Inicio",
     headerFusion: "Mesas de fusión",
     headerMaps: "Mapas de instancias",
@@ -248,12 +449,52 @@ const UI_TEXT = {
     materialsLocations: "Ciudades de recolección",
     materialsNoLocation: "Ninguna ciudad indicada",
     materialsLevel: "Nivel",
+    // Fusion Simulation labels
+    fusionSimTitle: "Simulación de Fusión",
+    fusionSimDescription: "Recrea el panel de fusión del juego para simular probabilidades, costos y resultados (sin consumir recursos).",
+    fusionRate: "Tasa de éxito",
+    fusionButton: "Fusionar",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "Restablecer",
+    exportButton: "Descargar resultados",
+    exportFormat: "Formato",
+    attempts: "Intentos",
+    successes: "Éxitos",
+    failures: "Fallos",
+    globalRate: "Tasa global",
+    unitCost: "Costo unitario",
+    totalCost: "Costo total",
+    resultSuccess: "¡Felicidades, fusión exitosa!",
+    resultFailure: "¡Ups, fallo!",
+    resultGoodLuck: "¡Buena suerte!",
+    integrationButton: "Integración",
+    exitButton: "Salir",
+    actionDonate: "Donar",
+    // Page donate
+    donateTitle: "Apoyar al creador",
+    donateIntro: "Este sitio está completamente desarrollado y mantenido por un solo jugador, <strong>Artanis</strong>. (Personajes secundarios: Kerigann, Raynor, Elarion, Morvek).",
+    donateCall: "Soy un jugador free-to-play y creé esta herramienta para ayudar a la comunidad. Puedes disfrutar este sitio sin publicidad para:",
+    donateList1: "Realizar simulaciones de fusión para estimar costos totales.",
+    donateList2: "Usar simulaciones de estrellas de equipamiento (con o sin piedras de memoria).",
+    donateList3: "Disfrutar traducciones en tu idioma preferido.",
+    donateOption1Title: "Opción 1: Donaciones en el juego",
+    donateOption1Text: "Si deseas donar objetos u oro directamente en el juego, estaré feliz de recibir pequeños regalos como agradecimiento.",
+    donateOption2Title: "Opción 2: Apoyo vía PayPal",
+    donateOption2Text: "Si prefieres, aquí está mi enlace de PayPal. Incluso unos céntimos me ayudarán a mantener el sitio.",
+    donatePayPalBtnText: "Mi PayPalMe: https://paypal.me/david686868",
+    donateOption3Title: "Opción 3: Ideas y Contacto",
+    donateOption3Text: "Si tienes ideas adicionales para el sitio, no dudes en enviarme un correo en el juego (nombre del personaje: Artanis). Consideraré implementar sugerencias relevantes.",
+    donateThanks: "¡Gracias a todos y disfruten del sitio!",
   },
   de: {
     navFusion: "Fusionstische",
     navMaps: "Instanzkarten",
     navMaterials: "Materialien",
     navHowToPlay: "Spielanleitung",
+    navFusionSim: "Fusionssimulation",
+    headerFusionSim: "Fusionssimulation",
+    pageTitleFusionSim: "Fusionssimulation – Canaan",
     headerHome: "Startseite",
     headerFusion: "Fusionstische",
     headerMaps: "Instanzkarten",
@@ -303,12 +544,52 @@ const UI_TEXT = {
     materialsLocations: "Sammelstädte",
     materialsNoLocation: "Keine Stadt angegeben",
     materialsLevel: "Stufe",
+    // Fusion Simulation labels
+    fusionSimTitle: "Fusionssimulation",
+    fusionSimDescription: "Rekonstruiert das Fusionspanel im Spiel, um Wahrscheinlichkeiten, Kosten und Ergebnisse zu simulieren (ohne Ressourcenverbrauch).",
+    fusionRate: "Erfolgsrate",
+    fusionButton: "Fusionieren",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "Zurücksetzen",
+    exportButton: "Ergebnisse herunterladen",
+    exportFormat: "Format",
+    attempts: "Versuche",
+    successes: "Erfolge",
+    failures: "Fehlschläge",
+    globalRate: "Gesamtrate",
+    unitCost: "Stückkosten",
+    totalCost: "Gesamtkosten",
+    resultSuccess: "Glückwunsch, Fusion erfolgreich!",
+    resultFailure: "Ups, fehlgeschlagen!",
+    resultGoodLuck: "Viel Glück!",
+    integrationButton: "Integration",
+    exitButton: "Beenden",
+    actionDonate: "Spenden",
+    // Page donate
+    donateTitle: "Unterstütze den Ersteller",
+    donateIntro: "Diese Seite wird komplett von einem einzigen Spieler entwickelt und gepflegt: <strong>Artanis</strong>. (Zweitcharaktere: Kerigann, Raynor, Elarion, Morvek).",
+    donateCall: "Ich bin ein Free-to-Play-Spieler und habe dieses Tool erstellt, um der Community zu helfen. Du kannst diese Seite werbefrei nutzen, um:",
+    donateList1: "Fusionssimulationen durchzuführen und Gesamtkosten zu schätzen.",
+    donateList2: "Ausrüstungsstern-Simulationen zu verwenden (mit oder ohne Memory-Steine).",
+    donateList3: "Übersetzungen in deiner bevorzugten Sprache zu genießen.",
+    donateOption1Title: "Option 1: Spenden im Spiel",
+    donateOption1Text: "Wenn du Items oder Gold direkt im Spiel spenden möchtest, freue ich mich über kleine Geschenke als Dank.",
+    donateOption2Title: "Option 2: Unterstützung via PayPal",
+    donateOption2Text: "Wenn du möchtest, hier ist mein PayPal-Link. Selbst ein paar Cent helfen mir, die Seite zu betreiben.",
+    donatePayPalBtnText: "Mein PayPalMe: https://paypal.me/david686868",
+    donateOption3Title: "Option 3: Ideen und Kontakt",
+    donateOption3Text: "Wenn du zusätzliche Ideen für die Seite hast, sende mir gerne eine Nachricht im Spiel (Charaktername: Artanis). Ich werde relevante Vorschläge in Betracht ziehen.",
+    donateThanks: "Danke an alle und viel Spaß mit der Seite!",
   },
   it: {
     navFusion: "Tabelle di fusione",
     navMaps: "Mappe delle istanze",
     navMaterials: "Materiali",
     navHowToPlay: "Come giocare",
+    navFusionSim: "Simulazione di Fusione",
+    headerFusionSim: "Simulazione di fusione",
+    pageTitleFusionSim: "Simulazione di fusione – Canaan",
     headerHome: "Home",
     headerFusion: "Tabelle di fusione",
     headerMaps: "Mappe delle istanze",
@@ -358,12 +639,52 @@ const UI_TEXT = {
     materialsLocations: "Città di raccolta",
     materialsNoLocation: "Nessuna città indicata",
     materialsLevel: "Livello",
+    // Fusion Simulation labels
+    fusionSimTitle: "Simulazione di Fusione",
+    fusionSimDescription: "Ricrea il pannello di fusione del gioco per simulare probabilità, costi e risultati (senza consumare risorse).",
+    fusionRate: "Probabilità di successo",
+    fusionButton: "Fondi",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "Reset",
+    exportButton: "Scarica risultati",
+    exportFormat: "Formato",
+    attempts: "Tentativi",
+    successes: "Successi",
+    failures: "Fallimenti",
+    globalRate: "Tasso globale",
+    unitCost: "Costo unitario",
+    totalCost: "Costo totale",
+    resultSuccess: "Congratulazioni, fusione riuscita!",
+    resultFailure: "Ops, fallita!",
+    resultGoodLuck: "Buona fortuna!",
+    integrationButton: "Integrazione",
+    exitButton: "Esci",
+    actionDonate: "Dona",
+    // Page donate
+    donateTitle: "Supporta il creatore",
+    donateIntro: "Questo sito è interamente sviluppato e gestito da un singolo giocatore, <strong>Artanis</strong>. (Personaggi secondari: Kerigann, Raynor, Elarion, Morvek).",
+    donateCall: "Sono un giocatore free-to-play e ho creato questo strumento per aiutare la comunità. Puoi goderti questo sito senza pubblicità per:",
+    donateList1: "Eseguire simulazioni di fusione per stimare i costi totali.",
+    donateList2: "Utilizzare simulazioni di stelle dell'equipaggiamento (con o senza pietre della memoria).",
+    donateList3: "Godere delle traduzioni nella tua lingua preferita.",
+    donateOption1Title: "Opzione 1: Donazioni nel gioco",
+    donateOption1Text: "Se desideri donare oggetti o oro direttamente nel gioco, sarò felice di ricevere piccoli regali come ringraziamento.",
+    donateOption2Title: "Opzione 2: Supporto tramite PayPal",
+    donateOption2Text: "Se preferisci, ecco il mio link PayPal. Anche pochi centesimi mi aiuteranno a mantenere il sito.",
+    donatePayPalBtnText: "Il mio PayPalMe: https://paypal.me/david686868",
+    donateOption3Title: "Opzione 3: Idee e Contatto",
+    donateOption3Text: "Se hai idee aggiuntive per il sito, sentiti libero di inviarmi una mail nel gioco (nome del personaggio: Artanis). Prenderò in considerazione suggerimenti pertinenti.",
+    donateThanks: "Grazie a tutti e godetevi il sito!",
   },
   pt: {
     navFusion: "Tabelas de fusão",
     navMaps: "Mapas de instâncias",
     navMaterials: "Materiais",
     navHowToPlay: "Como jogar",
+    navFusionSim: "Simulação de Fusão",
+    headerFusionSim: "Simulação de Fusão",
+    pageTitleFusionSim: "Simulação de Fusão – Canaan",
     headerHome: "Início",
     headerFusion: "Tabelas de fusão",
     headerMaps: "Mapas de instâncias",
@@ -413,12 +734,52 @@ const UI_TEXT = {
     materialsLocations: "Cidades de coleta",
     materialsNoLocation: "Nenhuma cidade indicada",
     materialsLevel: "Nível",
+    // Fusion Simulation labels
+    fusionSimTitle: "Simulação de Fusão",
+    fusionSimDescription: "Recria o painel de fusão do jogo para simular probabilidades, custos e resultados (sem consumir recursos).",
+    fusionRate: "Taxa de sucesso",
+    fusionButton: "Fundir",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "Redefinir",
+    exportButton: "Baixar resultados",
+    exportFormat: "Formato",
+    attempts: "Tentativas",
+    successes: "Sucessos",
+    failures: "Falhas",
+    globalRate: "Taxa global",
+    unitCost: "Custo unitário",
+    totalCost: "Custo total",
+    resultSuccess: "Parabéns, fusão bem-sucedida!",
+    resultFailure: "Ops, falhou!",
+    resultGoodLuck: "Boa sorte!",
+    integrationButton: "Integração",
+    exitButton: "Sair",
+    actionDonate: "Doar",
+    // Page donate
+    donateTitle: "Apoiar o criador",
+    donateIntro: "Este site é inteiramente desenvolvido e mantido por um único jogador, <strong>Artanis</strong>. (Personagens secundários: Kerigann, Raynor, Elarion, Morvek).",
+    donateCall: "Sou um jogador free-to-play e criei esta ferramenta para ajudar a comunidade. Você pode desfrutar deste site sem anúncios para:",
+    donateList1: "Executar simulações de fusão para estimar custos totais.",
+    donateList2: "Usar simulações de estrelas de equipamento (com ou sem pedras de memória).",
+    donateList3: "Desfrutar de traduções no seu idioma preferido.",
+    donateOption1Title: "Opção 1: Doações no jogo",
+    donateOption1Text: "Se desejar doar itens ou ouro diretamente no jogo, ficarei feliz em receber pequenos presentes como agradecimento.",
+    donateOption2Title: "Opção 2: Apoio via PayPal",
+    donateOption2Text: "Se preferir, aqui está meu link do PayPal. Mesmo alguns centavos me ajudarão a manter o site.",
+    donatePayPalBtnText: "Meu PayPalMe: https://paypal.me/david686868",
+    donateOption3Title: "Opção 3: Ideias e Contato",
+    donateOption3Text: "Se tiver ideias adicionais para o site, sinta-se à vontade para me enviar um e-mail no jogo (nome do personagem: Artanis). Considerarei sugestões relevantes.",
+    donateThanks: "Obrigado a todos e aproveitem o site!",
   },
   ja: {
     navFusion: "フュージョンテーブル",
     navMaps: "インスタンスマップ",
     navMaterials: "素材",
     navHowToPlay: "遊び方",
+    navFusionSim: "融合シミュレーション",
+    headerFusionSim: "融合シミュレーション",
+    pageTitleFusionSim: "融合シミュレーション – Canaan",
     headerHome: "ホーム",
     headerFusion: "フュージョンテーブル",
     headerMaps: "インスタンスマップ",
@@ -468,12 +829,69 @@ const UI_TEXT = {
     materialsLocations: "採集場所",
     materialsNoLocation: "都市情報なし",
     materialsLevel: "レベル",
+    // Fusion Simulation labels
+    fusionSimTitle: "融合シミュレーション",
+    fusionSimDescription: "ゲーム内の融合パネルを再現し、確率・コスト・結果をシミュレートします（資源は消費しません）。",
+    fusionRate: "成功率",
+    fusionButton: "融合",
+    autoFusion10: "自動 ×10",
+    autoFusion100: "自動 ×100",
+    resetButton: "リセット",
+    exportButton: "結果をダウンロード",
+    exportFormat: "形式",
+    attempts: "試行回数",
+    successes: "成功",
+    failures: "失敗",
+    globalRate: "総合率",
+    unitCost: "単価",
+    totalCost: "合計コスト",
+    resultSuccess: "おめでとう、融合成功！",
+    resultFailure: "うわっ、失敗！",
+    resultGoodLuck: "幸運を！",
+    integrationButton: "インテグレーション",
+    exitButton: "終了",
+    // Action bar + Stars page + Donate
+    actionHome: "ホーム",
+    actionStars: "装備の星データ",
+    actionStarSim: "星のシミュレーション",
+    actionFusionSim: "融合シミュレーション",
+    actionDonate: "寄付",
+    navStars: "装備の星",
+    navStarSim: "星のシミュレーション",
+    headerStars: "装備の星",
+    pageTitleStars: "装備の星 – Canaan",
+    starsHeading: "装備の星",
+    starsDescription: "成功率と倍率の表。並べ替えとエクスポートが可能。",
+    starsColFromTo: "From → To",
+    starsColSuccess: "成功率",
+    starsColMultiplier: "倍率",
+    downloadCSV: "CSV をダウンロード",
+    downloadExcel: "Excel をダウンロード",
+    headerDonate: "制作者を支援",
+    pageTitleDonate: "制作者を支援 – Canaan",
+    donateTitle: "制作者を支援",
+    donateIntro: "このサイトはプレイヤー Artanis が一人で開発・保守しています。（サブキャラ：Kerigann、Raynor、Elarion、Morvek） 広告なしで以下を無料でご利用いただけます：",
+    donateList1: "融合のベストな見積り（総コスト）",
+    donateList2: "装備の星シミュレーション（記憶石あり/なし）",
+    donateList3: "お好みの言語での翻訳",
+    donateCall: "このツールが役に立ったら、以下の方法で応援していただけると嬉しいです：",
+    donateOption1Title: "オプション1：ゲーム内での寄付",
+    donateOption1Text: "ゲーム内アイテムやゴールドの寄付も大歓迎です。ささやかな贈り物でも励みになります。",
+    donateOption2Title: "オプション2：PayPal で支援",
+    donateOption2Text: "以下の PayPal リンクから支援いただけます。数十円でもサイト運営の助けになります。",
+    donatePayPalBtnText: "私の PayPalMe : https://paypal.me/david686868",
+    donateOption3Title: "オプション3：アイデアと連絡先",
+    donateOption3Text: "サイトのアイデアがあれば、ゲーム内メール（Artanis）へお気軽に。採用を検討します。",
+    donateThanks: "皆さん、ありがとうございます！サイトをお楽しみください。",
   },
   "zh-CN": {
     navFusion: "融合桌",
     navMaps: "副本地图",
     navMaterials: "材料",
     navHowToPlay: "玩法指南",
+    navFusionSim: "融合模拟",
+    headerFusionSim: "融合模拟",
+    pageTitleFusionSim: "融合模拟 – Canaan",
     headerHome: "首页",
     headerFusion: "融合桌",
     headerMaps: "副本地图",
@@ -523,12 +941,69 @@ const UI_TEXT = {
     materialsLocations: "采集城市",
     materialsNoLocation: "无可用城市",
     materialsLevel: "等级",
+    // Fusion Simulation labels
+    fusionSimTitle: "融合模拟",
+    fusionSimDescription: "重现游戏内的融合面板，用于模拟概率、成本与结果（不消耗资源）。",
+    fusionRate: "成功率",
+    fusionButton: "融合",
+    autoFusion10: "自动 ×10",
+    autoFusion100: "自动 ×100",
+    resetButton: "重置",
+    exportButton: "下载结果",
+    exportFormat: "格式",
+    attempts: "尝试次数",
+    successes: "成功",
+    failures: "失败",
+    globalRate: "总体率",
+    unitCost: "单次成本",
+    totalCost: "总成本",
+    resultSuccess: "恭喜，融合成功！",
+    resultFailure: "糟糕，失败了！",
+    resultGoodLuck: "祝你好运！",
+    integrationButton: "整合",
+    exitButton: "退出",
+    // Action bar + Stars + Donate
+    actionHome: "首页",
+    actionStars: "星级数据",
+    actionStarSim: "星级模拟",
+    actionFusionSim: "融合模拟",
+    actionDonate: "捐助",
+    navStars: "装备星级",
+    navStarSim: "星级模拟",
+    headerStars: "装备星级",
+    pageTitleStars: "装备星级 – Canaan",
+    starsHeading: "装备星级",
+    starsDescription: "成功率与倍率，支持排序与导出。",
+    starsColFromTo: "From → To",
+    starsColSuccess: "成功率",
+    starsColMultiplier: "倍率",
+    downloadCSV: "下载 CSV",
+    downloadExcel: "下载 Excel",
+    headerDonate: "支持创作者",
+    pageTitleDonate: "支持创作者 – Canaan",
+    donateTitle: "支持创作者",
+    donateIntro: "本站由玩家 Artanis 独立开发与维护。（其他角色：Kerigann、Raynor、Elarion、Morvek）无广告，您可以免费享用：",
+    donateList1: "融合模拟，估算总价格",
+    donateList2: "装备星级模拟（可选记忆石）",
+    donateList3: "多语言翻译",
+    donateCall: "如果本工具对您有帮助，欢迎通过以下方式支持：",
+    donateOption1Title: "方式一：游戏内捐赠",
+    donateOption1Text: "欢迎在游戏内赠送道具或金币，哪怕是小小心意也非常感谢。",
+    donateOption2Title: "方式二：通过 PayPal 支持",
+    donateOption2Text: "也可通过下方 PayPal 链接支持。哪怕几分钱也能帮助我维护网站。",
+    donatePayPalBtnText: "我的 PayPalMe : https://paypal.me/david686868",
+    donateOption3Title: "方式三：点子与联系",
+    donateOption3Text: "若您有改进点子，请在游戏内（角色名 Artanis）发邮件告诉我，合理者将考虑实现。",
+    donateThanks: "感谢各位，祝使用愉快！",
   },
   "zh-TW": {
     navFusion: "融合桌",
     navMaps: "副本地圖",
     navMaterials: "材料",
     navHowToPlay: "遊戲指南",
+    navFusionSim: "融合模擬",
+    headerFusionSim: "融合模擬",
+    pageTitleFusionSim: "融合模擬 – Canaan",
     headerHome: "首頁",
     headerFusion: "融合桌",
     headerMaps: "副本地圖",
@@ -578,12 +1053,69 @@ const UI_TEXT = {
     materialsLocations: "採集城市",
     materialsNoLocation: "無可用城市",
     materialsLevel: "等級",
+    // Fusion Simulation labels
+    fusionSimTitle: "融合模擬",
+    fusionSimDescription: "重現遊戲內的融合面板，用於模擬機率、成本與結果（不消耗資源）。",
+    fusionRate: "成功率",
+    fusionButton: "融合",
+    autoFusion10: "自動 ×10",
+    autoFusion100: "自動 ×100",
+    resetButton: "重設",
+    exportButton: "下載結果",
+    exportFormat: "格式",
+    attempts: "嘗試次數",
+    successes: "成功",
+    failures: "失敗",
+    globalRate: "總體率",
+    unitCost: "單次成本",
+    totalCost: "總成本",
+    resultSuccess: "恭喜，融合成功！",
+    resultFailure: "糟糕，失敗了！",
+    resultGoodLuck: "祝你好運！",
+    integrationButton: "整合",
+    exitButton: "退出",
+    // Action bar + Stars + Donate (TW)
+    actionHome: "首頁",
+    actionStars: "星級資料",
+    actionStarSim: "星級模擬",
+    actionFusionSim: "融合模擬",
+    actionDonate: "贊助",
+    navStars: "裝備星級",
+    navStarSim: "星級模擬",
+    headerStars: "裝備星級",
+    pageTitleStars: "裝備星級 – Canaan",
+    starsHeading: "裝備星級",
+    starsDescription: "成功率與倍率，可排序並可匯出。",
+    starsColFromTo: "From → To",
+    starsColSuccess: "成功率",
+    starsColMultiplier: "倍率",
+    downloadCSV: "下載 CSV",
+    downloadExcel: "下載 Excel",
+    headerDonate: "支持創作者",
+    pageTitleDonate: "支持創作者 – Canaan",
+    donateTitle: "支持創作者",
+    donateIntro: "本網站由玩家 Artanis 獨力開發與維護。（其他角色：Kerigann、Raynor、Elarion、Morvek）無廣告，您可以免費使用：",
+    donateList1: "融合模擬：估算總價格",
+    donateList2: "裝備星級模擬（可含記憶石）",
+    donateList3: "多語言翻譯",
+    donateCall: "若本工具對您有幫助，歡迎以下列方式支持：",
+    donateOption1Title: "方式一：遊戲內贈與",
+    donateOption1Text: "歡迎在遊戲內贈送道具或金幣，小小心意也十分感謝。",
+    donateOption2Title: "方式二：透過 PayPal 支持",
+    donateOption2Text: "也可透過下方 PayPal 連結支持。即使幾分錢也能幫助維護網站。",
+    donatePayPalBtnText: "我的 PayPalMe : https://paypal.me/david686868",
+    donateOption3Title: "方式三：點子與聯絡",
+    donateOption3Text: "若您有建議，歡迎在遊戲內（角色名 Artanis）來信告知，合適者將考慮實作。",
+    donateThanks: "感謝大家，祝使用愉快！",
   },
   tl: {
     navFusion: "Mga talahanayan ng fusion",
     navMaps: "Mga mapa ng instance",
     navMaterials: "Mga materyales",
     navHowToPlay: "Paano maglaro",
+    navFusionSim: "Simulation ng Pagsasanib",
+    headerFusionSim: "Simulation ng Pagsasanib",
+    pageTitleFusionSim: "Simulation ng Pagsasanib – Canaan",
     headerHome: "Home",
     headerFusion: "Mga talahanayan ng fusion",
     headerMaps: "Mga mapa ng instance",
@@ -633,6 +1165,60 @@ const UI_TEXT = {
     materialsLocations: "Mga lungsod ng pag-aani",
     materialsNoLocation: "Walang lungsod na nakalista",
     materialsLevel: "Antas",
+    // Fusion Simulation labels
+    fusionSimTitle: "Simulation ng Pagsasanib",
+    fusionSimDescription: "Muling likhain ang in-game na fusion panel upang magsimulang mag-simulate ng tsansa, gastos at resulta (walang konsumo sa resources).",
+    fusionRate: "Tiyansa ng tagumpay",
+    fusionButton: "Pagsamahin",
+    autoFusion10: "Auto ×10",
+    autoFusion100: "Auto ×100",
+    resetButton: "I-reset",
+    exportButton: "I-download ang resulta",
+    exportFormat: "Format",
+    attempts: "Bilang ng pagtatangka",
+    successes: "Mga tagumpay",
+    failures: "Mga kabiguan",
+    globalRate: "Pangkalahatang rate",
+    unitCost: "Gastos kada subok",
+    totalCost: "Kabuuang gastos",
+    resultSuccess: "Binabati kita, matagumpay ang pagsasanib!",
+    resultFailure: "Oops, bigo!",
+    resultGoodLuck: "Swertehin ka sana!",
+    integrationButton: "Integrasyon",
+    exitButton: "Lumabas",
+    // Minimal action bar + Stars + Donate (fallback to EN where missing)
+    actionHome: "Home",
+    actionStars: "Datos ng Bituin",
+    actionStarSim: "Simulasyon ng Bituin",
+    actionFusionSim: "Simulasyon ng Pagsasanib",
+    actionDonate: "Mag-donate",
+    navStars: "Equipment Stars",
+    navStarSim: "Star Simulation",
+    headerStars: "Equipment Stars",
+    pageTitleStars: "Equipment Stars – Canaan",
+    starsHeading: "Equipment Stars",
+    starsDescription: "Success chances and multipliers, sortable and exportable.",
+    starsColFromTo: "From → To",
+    starsColSuccess: "Tagumpay %",
+    starsColMultiplier: "Multiplier",
+    downloadCSV: "I-download ang CSV",
+    downloadExcel: "I-download ang Excel",
+    headerDonate: "Suportahan ang creator",
+    pageTitleDonate: "Suportahan ang creator – Canaan",
+    donateTitle: "Suportahan ang creator",
+    donateIntro: "Ang site na ito ay ginagawa at inaalagaan ng iisang manlalaro, si Artanis. Walang ads at maaaring gamitin upang:",
+    donateList1: "Gumawa ng fusion simulations at tantyahin ang kabuuang presyo",
+    donateList2: "Gamitin ang equipment star simulations (mayroon o walang memory stone)",
+    donateList3: "Gamitin sa paboritong wika",
+    donateCall: "Kung nakatulong sa iyo ang tool na ito, narito ang mga paraan para sumuporta:",
+    donateOption1Title: "Opsyon 1: Donasyon sa laro",
+    donateOption1Text: "Malugod kong tatanggapin ang mga item o gold sa laro bilang pasasalamat.",
+    donateOption2Title: "Opsyon 2: Suporta sa PayPal",
+    donateOption2Text: "Narito ang aking PayPal link. Kahit barya ay malaking tulong sa pag-maintain ng site.",
+    donatePayPalBtnText: "Aking PayPalMe : https://paypal.me/david686868",
+    donateOption3Title: "Opsyon 3: Mga ideya at Contact",
+    donateOption3Text: "Kung may mga ideya ka, magpadala ng mail sa laro (pangalan: Artanis). Kung may saysay, aking isasaalang-alang.",
+    donateThanks: "Salamat at i-enjoy ang site!",
   },
 };
 
@@ -661,6 +1247,255 @@ LOCALES.forEach((lc) => {
   resources.stepLabel = Object.assign({}, StepLabel, resources.stepLabel || {});
 })();
 
+// Ensure a Donate link exists in the sidebar nav (same style, last position)
+(function ensureSidebarDonate(){
+  function ensure(){
+    try {
+      const htmlLang = (document.documentElement && document.documentElement.getAttribute('lang')) || 'en';
+      const resAll = (window.TRANSLATION_RESOURCES && window.TRANSLATION_RESOURCES.uiText) || {};
+      const ui = resAll[htmlLang] || resAll.en || {};
+      const nav = document.querySelector('.side-nav .nav-links');
+      if (!nav) return;
+      let link = nav.querySelector('a[data-action="donate"]');
+      if (!link) {
+        link = document.createElement('a');
+        link.href = 'donate.html';
+        link.className = 'nav-link';
+        link.dataset.action = 'donate';
+        link.textContent = ui['actionDonate'] || 'Donate';
+        nav.appendChild(link);
+      } else {
+        link.textContent = ui['actionDonate'] || 'Donate';
+      }
+      // Observe nav to re-ensure presence if menu is rebuilt
+      if (!nav._donObs) {
+        try {
+          const obs = new MutationObserver(() => { ensure(); });
+          obs.observe(nav, { childList: true });
+          nav._donObs = obs;
+        } catch(_){ }
+      }
+    } catch(_){}}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensure); else ensure();
+  document.addEventListener('lang:changed', ensure);
+  window.addEventListener('load', ensure);
+})();
+
+// Ensure search suggestions icons have fallbacks
+(function fixSuggestionIcons(){
+  function apply(){
+    try {
+      document.querySelectorAll('#pet-search-suggestions img').forEach(img => {
+        if (img._hasFix) return;
+        img._hasFix = true;
+        img.addEventListener('error', function(){
+          try { this.onerror = null; this.src = 'assets/images/logo.png'; } catch(_){}
+        });
+      });
+    } catch(_){ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  try {
+    const host = document.getElementById('pet-search-suggestions');
+    if (host && !host._obs) {
+      const obs = new MutationObserver(()=> apply());
+      obs.observe(host, { childList: true, subtree: true });
+      host._obs = obs;
+    }
+  } catch(_){ }
+})();
+
+// Language switcher: build options, toggle, persist, and notify
+(function languageSwitcher(){
+  const LANG_MAP = {
+    en: { label: 'English', flag: 'en' },
+    fr: { label: 'Français', flag: 'fr' },
+    es: { label: 'Español', flag: 'es' },
+    de: { label: 'Deutsch', flag: 'de' },
+    it: { label: 'Italiano', flag: 'it' },
+    pt: { label: 'Português', flag: 'pt' },
+    ja: { label: 'Japanese', flag: 'ja' },
+    'zh-CN': { label: 'Chinese (CN)', flag: 'zh-CN' },
+    'zh-TW': { label: 'Chinese (TW)', flag: 'zh-TW' },
+    tl: { label: 'Filipino', flag: 'tl' }
+  };
+
+  function getAvailableLangs(){
+    // Always expose the 10 target languages in the switcher; UI falls back to English where missing
+    const ordered = ['en','fr','es','de','it','pt','ja','zh-CN','zh-TW','tl'];
+    return ordered;
+  }
+  function setLang(code){
+    try { window.currentLang = code; localStorage.setItem('canaan:lang', code); } catch(_) { window.currentLang = code; }
+    try { document.documentElement.setAttribute('lang', code); } catch(_){ }
+    try { document.dispatchEvent(new Event('lang:changed')); } catch(_){ }
+    try {
+      // Update current button visuals
+      const curBtn = document.getElementById('language-current');
+      if (curBtn) {
+        const cfg = LANG_MAP[code] || { label: code.toUpperCase(), flag: code.toLowerCase() };
+        const lbl = curBtn.querySelector('.label'); if (lbl) lbl.textContent = cfg.label || code.toUpperCase();
+        const flag = curBtn.querySelector('.flag'); if (flag) {
+          const base = 'assets/images/flags/';
+          flag.onerror = function(){ this.onerror=null; this.src = base + (code.toLowerCase() + '.svg'); };
+          flag.src = base + (cfg.flag || code.toLowerCase()) + '.svg';
+        }
+      }
+      // Update active state in dropdown
+      const list = document.getElementById('language-options');
+      if (list) {
+        list.querySelectorAll('button.language-option').forEach(btn=>{
+          if (btn && btn.dataset && btn.dataset.lang) btn.classList.toggle('active', btn.dataset.lang===code);
+        });
+      }
+    } catch(_){ }
+  }
+  function build(){
+    const switcher = document.getElementById('language-switcher');
+    const curBtn = document.getElementById('language-current');
+    const list = document.getElementById('language-options');
+    if (!switcher || !curBtn || !list) return;
+    const langs = getAvailableLangs();
+    list.innerHTML = '';
+    langs.forEach(code => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.dataset.lang = code; btn.className = 'language-option';
+      const cfg = LANG_MAP[code] || { label: code.toUpperCase(), flag: code.toLowerCase() };
+      const img = document.createElement('img');
+      img.className = 'flag';
+      img.alt = cfg.label || code;
+      const base = 'assets/images/flags/';
+      img.onerror = function(){ this.onerror=null; this.src = base + (code.toLowerCase() + '.svg'); };
+      img.src = base + (cfg.flag || code.toLowerCase()) + '.svg';
+      const span = document.createElement('span');
+      span.textContent = ' ' + (cfg.label || code.toUpperCase());
+      btn.appendChild(img); btn.appendChild(span);
+      btn.addEventListener('click', ()=>{ setLang(code); switcher.classList.remove('open'); });
+      li.appendChild(btn); list.appendChild(li);
+    });
+    curBtn.addEventListener('click', (e)=>{ e.stopPropagation(); switcher.classList.toggle('open'); });
+    document.addEventListener('click', (e)=>{ if (!switcher.contains(e.target)) switcher.classList.remove('open'); });
+    // initialize button label
+    try {
+      const code = (window.currentLang || localStorage.getItem('canaan:lang') || document.documentElement.lang || 'en');
+      const cfg = LANG_MAP[code] || { label: code.toUpperCase(), flag: code.toLowerCase() };
+      const labelSpan = curBtn.querySelector('.label'); if (labelSpan) labelSpan.textContent = (cfg.label || code.toUpperCase());
+      const flag = curBtn.querySelector('.flag'); if (flag) {
+        const base = 'assets/images/flags/';
+        flag.onerror = function(){ this.onerror=null; this.src = base + (code.toLowerCase() + '.svg'); };
+        flag.src = base + (cfg.flag || code.toLowerCase()) + '.svg';
+      }
+      // Mark active language in list
+      list.querySelectorAll('button.language-option').forEach(btn=>{
+        if (btn && btn.dataset && btn.dataset.lang) btn.classList.toggle('active', btn.dataset.lang===code);
+      });
+    } catch(_){ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+
+// Apply UI translations to elements marked with data-i18n attributes
+(function i18nApplier(){
+  function apply(){
+    try {
+      const code = (window.currentLang || document.documentElement.lang || 'en');
+      const resAll = (window.TRANSLATION_RESOURCES && window.TRANSLATION_RESOURCES.uiText) || {};
+      const ui = resAll[code] || resAll.en || {};
+      // text content
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (!key) return;
+        const val = ui[key];
+        if (typeof val === 'string') el.innerHTML = val;
+      });
+      // placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (!key) return;
+        const val = ui[key];
+        if (typeof val === 'string') el.setAttribute('placeholder', val);
+      });
+      // title attributes
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (!key) return;
+        const val = ui[key];
+        if (typeof val === 'string') el.setAttribute('title', val);
+      });
+    } catch(_){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  document.addEventListener('lang:changed', apply);
+})();
+
+// ... (rest of the code remains the same)
+/* DISABLED: Action bar removed per user request - only language switcher in top-right
+(function observeActionBarGlobally(){
+  function init(){
+    try {
+      const rebuild = () => {
+        try {
+          const htmlLang = (document.documentElement && document.documentElement.getAttribute("lang")) || "en";
+          const resAll = (window.TRANSLATION_RESOURCES && window.TRANSLATION_RESOURCES.uiText) || {};
+          const ui = resAll[htmlLang] || resAll.en || {};
+          const host = document.querySelector('.top-right');
+          if (!host) return false;
+          if (!host.querySelector('.action-bar')) {
+            const bar = document.createElement('div'); bar.className='action-bar';
+            const toggle = document.createElement('button'); toggle.type='button'; toggle.className='action-bar__toggle'; toggle.id='action-bar-toggle'; toggle.textContent='☰';
+            const list = document.createElement('div'); list.className='action-bar__list'; list.id='action-bar-list';
+            const mk=(href,key,action)=>{ const a=document.createElement('a'); a.href=href; a.className='action-btn'; a.dataset.action=action; a.textContent=ui[key]||key; return a; };
+            list.appendChild(mk('index.html','actionHome','home'));
+            list.appendChild(mk('stars.html','actionStars','stars'));
+            list.appendChild(mk('star-sim.html','actionStarSim','star-sim'));
+            list.appendChild(mk('fusion-sim.html','actionFusionSim','fusion-sim'));
+            list.appendChild(mk('donate.html','actionDonate','donate'));
+            bar.append(toggle,list); host.prepend(bar);
+            toggle.addEventListener('click', ()=> bar.classList.toggle('open'));
+          }
+          return true;
+        } catch(_){ return false; }
+      };
+      rebuild();
+      if (document.body && !document.body._abBodyObs) {
+        const obs = new MutationObserver(()=>{ rebuild(); });
+        obs.observe(document.body, { childList: true, subtree: true });
+        document.body._abBodyObs = obs;
+      }
+      setTimeout(rebuild, 100);
+      setTimeout(rebuild, 300);
+      setTimeout(rebuild, 600);
+    } catch(_){}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  window.addEventListener('load', init);
+})();
+*/ // END DISABLED action-bar section 1
+
+(function hardenInputs(){
+  function esc(s){ return String(s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c])); }
+  document.addEventListener('input', function(e){
+    const el = e && e.target; if (!el) return;
+    if (el.matches('input[type="number"], input[data-type="number"]')) {
+      let v = String(el.value||'').replace(/[^0-9+\-.,]/g,'');
+      v = v.replace(',', '.');
+      let n = parseFloat(v);
+      if (!isFinite(n)) { el.value = ''; return; }
+      const hasMin = el.hasAttribute('min'); const hasMax = el.hasAttribute('max');
+      if (hasMin) { const m = parseFloat(el.getAttribute('min')); if (isFinite(m) && n < m) n = m; }
+      if (hasMax) { const m = parseFloat(el.getAttribute('max')); if (isFinite(m) && n > m) n = m; }
+      el.value = String(n);
+    } else if (el.matches('input[type="text"], textarea')) {
+      el.value = esc(el.value).replace(/[\r\n\t]/g,' ');
+    }
+  }, true);
+  try { document.querySelectorAll('input[type="number"]').forEach(i=>i.setAttribute('inputmode','numeric')); } catch(_){}
+})();
 
 // Ensure header and <title> reflect the current page name
 (function mapHeaderAndTitleByPath() {
@@ -670,9 +1505,13 @@ LOCALES.forEach((lc) => {
       let headerKey = "headerHome";
       let titleKey = "siteTitle";
       if (p.includes("fusion.html")) { headerKey = "headerFusion"; titleKey = "pageTitleFusion"; }
+      else if (p.includes("fusion-sim.html")) { headerKey = "headerFusionSim"; titleKey = "pageTitleFusionSim"; }
+      else if (p.includes("stars.html")) { headerKey = "headerStars"; titleKey = "pageTitleStars"; }
+      else if (p.includes("star-sim.html")) { headerKey = "headerStarSim"; titleKey = "pageTitleStarSim"; }
       else if (p.includes("maps.html")) { headerKey = "headerMaps"; titleKey = "pageTitleMaps"; }
       else if (p.includes("materials.html")) { headerKey = "headerMaterials"; titleKey = "pageTitleMaterials"; }
       else if (p.includes("comment_jouer.html")) { headerKey = "headerHowToPlay"; titleKey = "pageTitleHowToPlay"; }
+      else if (p.includes("donate.html")) { headerKey = "headerDonate"; titleKey = "pageTitleDonate"; }
       const headerEl = document.querySelector(".site-title");
       if (headerEl) headerEl.setAttribute("data-i18n", headerKey);
       const titleEl = document.querySelector("title");
@@ -683,6 +1522,100 @@ LOCALES.forEach((lc) => {
       const ui = res[htmlLang] || res.en || {};
       if (headerEl && ui[headerKey]) headerEl.textContent = ui[headerKey];
       if (titleEl && ui[titleKey]) titleEl.textContent = ui[titleKey];
+
+      // Ensure latest style.css is loaded (cache-busting)
+      try {
+        const cssLink = document.querySelector('link[href*="assets/css/style.css"]');
+        if (cssLink && !/\?v=20251030/.test(cssLink.getAttribute('href')||'')) {
+          cssLink.setAttribute('href', 'assets/css/style.css?v=20251030');
+        }
+      } catch(_) {}
+
+      // Ensure nav link to Fusion Simulation exists at first load
+      try {
+        const nav = document.querySelector('.nav-links');
+        if (nav && !nav.querySelector('a[href*="fusion-sim.html"]')) {
+          const link = document.createElement('a');
+          link.href = 'fusion-sim.html';
+          link.className = 'nav-link';
+          link.setAttribute('data-i18n', 'navFusionSim');
+          link.textContent = ui.navFusionSim || (res.en && res.en.navFusionSim) || 'Fusion Simulation';
+          const before = nav.querySelector('a[href*="comment_jouer.html"]');
+          if (before) nav.insertBefore(link, before); else nav.appendChild(link);
+        }
+        // Ensure nav link to Stars Data exists
+        if (nav && !nav.querySelector('a[href*="stars.html"]')) {
+          const link = document.createElement('a');
+          link.href = 'stars.html';
+          link.className = 'nav-link';
+          link.setAttribute('data-i18n', 'navStars');
+          link.textContent = ui.navStars || (res.en && res.en.navStars) || 'Equipment Stars';
+          const before = nav.querySelector('a[href*="comment_jouer.html"]');
+          if (before) nav.insertBefore(link, before); else nav.appendChild(link);
+        }
+        // Ensure nav link to Stars Simulation exists
+        if (nav && !nav.querySelector('a[href*="star-sim.html"]')) {
+          const link = document.createElement('a');
+          link.href = 'star-sim.html';
+          link.className = 'nav-link';
+          link.setAttribute('data-i18n', 'navStarSim');
+          link.textContent = ui.navStarSim || (res.en && res.en.navStarSim) || 'Star Simulation';
+          const before = nav.querySelector('a[href*="comment_jouer.html"]');
+          if (before) nav.insertBefore(link, before); else nav.appendChild(link);
+        }
+        // Mark active link
+        const candidates = [
+          'fusion.html','fusion-sim.html','maps.html','materials.html','comment_jouer.html','stars.html','star-sim.html'
+        ];
+        candidates.forEach(href => {
+          const el = document.querySelector(`.nav-links a[href*="${href}"]`);
+          if (el && p.includes(href)) el.classList.add('is-active');
+        });
+      } catch(_) {}
+
+      /* DISABLED: Action bar section 2 removed
+      // Ensure permanent action bar exists (top-right) and stays present
+      try {
+        const resAll = (window.TRANSLATION_RESOURCES && window.TRANSLATION_RESOURCES.uiText) || {};
+        const uiAll = resAll[htmlLang] || resAll.en || {};
+        const topRight = document.querySelector('.top-right');
+        const buildBar = () => {
+          if (!topRight) return null;
+          let bar = topRight.querySelector('.action-bar');
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.className = 'action-bar';
+            const toggle = document.createElement('button');
+            toggle.type = 'button'; toggle.className = 'action-bar__toggle'; toggle.id = 'action-bar-toggle'; toggle.textContent = '☰';
+            const list = document.createElement('div'); list.className = 'action-bar__list'; list.id = 'action-bar-list';
+            const mk = (href, key, action) => { const a = document.createElement('a'); a.href = href; a.className = 'action-btn'; a.dataset.action = action; a.textContent = (uiAll[key]||key); return a; };
+            list.appendChild(mk('index.html','actionHome','home'));
+            list.appendChild(mk('stars.html','actionStars','stars'));
+            list.appendChild(mk('star-sim.html','actionStarSim','star-sim'));
+            list.appendChild(mk('fusion-sim.html','actionFusionSim','fusion-sim'));
+            list.appendChild(mk('donate.html','actionDonate','donate'));
+            bar.append(toggle, list);
+            topRight.appendChild(bar);
+            toggle.addEventListener('click', ()=>{ bar.classList.toggle('open'); });
+          }
+          // Update labels and active state
+          const setTxt = (sel,key)=>{ const el=bar.querySelector(sel); if (el) el.textContent = uiAll[key] || key; };
+          setTxt('[data-action="home"]','actionHome');
+          setTxt('[data-action="stars"]','actionStars');
+          setTxt('[data-action="star-sim"]','actionStarSim');
+          setTxt('[data-action="fusion-sim"]','actionFusionSim');
+          setTxt('[data-action="donate"]','actionDonate');
+          topRight._abObserver = obs;
+        }
+        // Retry a few times in case other scripts rewrite the header after DOMContentLoaded
+        let retries = 0; const maxRetries = 10; // ~2s total
+        const iv = setInterval(()=>{
+          if (!document.querySelector('.top-right')) return; // header not ready yet
+          if (!document.querySelector('.top-right .action-bar')) { bar = buildBar(); }
+          if (++retries >= maxRetries || document.querySelector('.top-right .action-bar')) clearInterval(iv);
+        }, 200);
+      } catch(_){ }
+      */ // END DISABLED action-bar section 2
 
       // Ensure language badge label is ASCII and not '??'
       try {
@@ -695,9 +1628,75 @@ LOCALES.forEach((lc) => {
           labelSpan.textContent = lbl;
           if (!currentBtn.querySelector('.label')) currentBtn.appendChild(labelSpan);
         }
-      } catch(_){}
-    });
+      } catch(_){}}
+    );
   } catch (_) {}
 })();
 
+/* DISABLED: Action bar section 3 removed
+// Fallback: on window load/pageshow, re-check action bar presence and inject if missing
+(function ensureActionBarOnLoad(){
+  function ensure(){
+    try {
+      const htmlLang = (document.documentElement && document.documentElement.getAttribute("lang")) || "en";
+      const resAll = (window.TRANSLATION_RESOURCES && window.TRANSLATION_RESOURCES.uiText) || {};
+      const ui = resAll[htmlLang] || resAll.en || {};
+      const topRight = document.querySelector('.top-right');
+      if (!topRight) return;
+      if (!topRight.querySelector('.action-bar')) {
+        const bar = document.createElement('div'); bar.className='action-bar';
+        const toggle = document.createElement('button'); toggle.type='button'; toggle.className='action-bar__toggle'; toggle.id='action-bar-toggle'; toggle.textContent='☰';
+        const list = document.createElement('div'); list.className='action-bar__list'; list.id='action-bar-list';
+        const mk=(href,key,action)=>{ const a=document.createElement('a'); a.href=href; a.className='action-btn'; a.dataset.action=action; a.textContent=ui[key]||key; return a; };
+        list.appendChild(mk('index.html','actionHome','home'));
+        list.appendChild(mk('stars.html','actionStars','stars'));
+        list.appendChild(mk('star-sim.html','actionStarSim','star-sim'));
+        list.appendChild(mk('fusion-sim.html','actionFusionSim','fusion-sim'));
+        list.appendChild(mk('donate.html','actionDonate','donate'));
+        bar.append(toggle,list); topRight.appendChild(bar);
+        toggle.addEventListener('click', ()=> bar.classList.toggle('open'));
+      }
+    } catch(_){}}
+  window.addEventListener('load', ensure);
+  window.addEventListener('pageshow', ensure);
+})();
+*/ // END DISABLED action-bar section 3
 
+// Update on lang:changed
+document.addEventListener('lang:changed', function() {
+  try {
+    const p = (location.pathname || "").toLowerCase();
+    let headerKey = "headerHome";
+    let titleKey = "siteTitle";
+    if (p.includes("fusion.html")) { headerKey = "headerFusion"; titleKey = "pageTitleFusion"; }
+    else if (p.includes("fusion-sim.html")) { headerKey = "headerFusionSim"; titleKey = "pageTitleFusionSim"; }
+    else if (p.includes("stars.html")) { headerKey = "headerStars"; titleKey = "pageTitleStars"; }
+    else if (p.includes("star-sim.html")) { headerKey = "headerStarSim"; titleKey = "pageTitleStarSim"; }
+    else if (p.includes("maps.html")) { headerKey = "headerMaps"; titleKey = "pageTitleMaps"; }
+    else if (p.includes("materials.html")) { headerKey = "headerMaterials"; titleKey = "pageTitleMaterials"; }
+    else if (p.includes("comment_jouer.html")) { headerKey = "headerHowToPlay"; titleKey = "pageTitleHowToPlay"; }
+
+    const htmlLang = (document.documentElement && document.documentElement.getAttribute("lang")) || "en";
+    const res = (window.TRANSLATION_RESOURCES && window.TRANSLATION_RESOURCES.uiText) || {};
+    const ui = res[htmlLang] || res.en || {};
+    const headerEl = document.querySelector('.site-title'); if (headerEl && ui[headerKey]) headerEl.textContent = ui[headerKey];
+    const titleEl = document.querySelector('title'); if (titleEl && ui[titleKey]) titleEl.textContent = ui[titleKey];
+
+    // Refresh action bar labels
+    const bar = document.querySelector('.action-bar');
+    if (bar) {
+      const setTxt = (sel,key)=>{ const el=bar.querySelector(sel); if (el) el.textContent = ui[key] || key; };
+      setTxt('[data-action="home"]','actionHome');
+      setTxt('[data-action="stars"]','actionStars');
+      setTxt('[data-action="star-sim"]','actionStarSim');
+      setTxt('[data-action="fusion-sim"]','actionFusionSim');
+      setTxt('[data-action="donate"]','actionDonate');
+      bar.querySelectorAll('.action-btn').forEach(btn=>btn.classList.remove('is-active'));
+      if (p.includes('stars.html')) bar.querySelector('[data-action="stars"]').classList.add('is-active');
+      else if (p.includes('star-sim.html')) bar.querySelector('[data-action="star-sim"]').classList.add('is-active');
+      else if (p.includes('fusion-sim.html')) bar.querySelector('[data-action="fusion-sim"]').classList.add('is-active');
+      else if (p.includes('donate.html')) bar.querySelector('[data-action="donate"]').classList.add('is-active');
+      else bar.querySelector('[data-action="home"]').classList.add('is-active');
+    }
+  } catch(_) {}
+});

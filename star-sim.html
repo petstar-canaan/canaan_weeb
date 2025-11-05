@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="pageTitleStarSim">Simulation d'étoiles – Canaan</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251032">
+    <link rel="stylesheet" href="assets/css/stars.css?v=20251032">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon_192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon_192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="side-nav">
+        <a href="index.html" class="brand-link">
+          <div class="brand">
+            <img src="assets/images/logo.png" alt="Canaan logo" class="brand-icon">
+            <span class="brand-mark">CANAAN</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="fusion.html" class="nav-link" data-i18n="navFusion">Tables de fusion</a>
+          <a href="maps.html" class="nav-link" data-i18n="navMaps">Cartes des instances</a>
+          <a href="materials.html" class="nav-link" data-i18n="navMaterials">Mat&eacute;riaux</a>
+          <a href="fusion-sim.html" class="nav-link" data-i18n="navFusionSim">Simulation de Fusion</a>
+          <a href="comment_jouer.html" class="nav-link" data-i18n="navHowToPlay">Comment jouer</a>
+        </nav>
+      </aside>
+      <main class="main-area">
+        <header class="top-bar">
+          <div class="top-left">
+            <span class="site-title" data-i18n="headerStarSim">Simulation d'étoiles</span>
+          </div>
+          <div class="top-right">
+            <div class="language-switcher" id="language-switcher">
+              <button type="button" class="language-current" id="language-current">
+                <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau fran&ccedil;ais" />
+                <span class="label">Fran&ccedil;ais</span>
+                <span class="chevron">&#x25BE;</span>
+              </button>
+              <ul class="language-options" id="language-options"></ul>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero hero--compact">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 data-i18n="starSimHeading">Simulation d'étoiles</h1>
+            <p data-i18n="starSimDescription">Lancez des séries d'améliorations avec taux de réussite et coûts configurables. Exportez les résultats.</p>
+          </div>
+        </section>
+
+        <section class="stars-section">
+          <div class="table-card" style="padding:12px 12px 0;">
+            <form class="sim-controls" id="sim-form" onsubmit="return false;">
+              <div class="sim-row">
+                <label for="start-star" data-i18n="startStar">Étoile de départ</label>
+                <select id="start-star"></select>
+              </div>
+              <div class="sim-row">
+                <label for="upgrades-count" data-i18n="upgradesCount">Nombre d'améliorations</label>
+                <input id="upgrades-count" type="number" min="1" max="10000" value="10" />
+              </div>
+              <div class="sim-row">
+                <label for="cost-per-upgrade" data-i18n="costPerUpgrade">Coût par amélioration</label>
+                <input id="cost-per-upgrade" type="number" min="0" step="1" value="100" />
+              </div>
+              <div class="sim-row">
+                <label><input id="use-default" type="checkbox" checked /> <span data-i18n="useDefaultRates">Utiliser le taux par palier (table)</span></label>
+              </div>
+              <div class="sim-row">
+                <label><input id="use-memory" type="checkbox" /> <span data-i18n="useMemoryStone">Utiliser une pierre de mémoire</span></label>
+              </div>
+              <div class="sim-row" id="custom-rate-row" style="display:none;">
+                <label for="custom-rate" data-i18n="customRate">Taux personnalisé (%)</label>
+                <input id="custom-rate" type="number" min="0" max="100" step="0.01" value="50" />
+              </div>
+              <div class="sim-actions">
+                <button id="btn-run" type="button" class="btn primary" data-i18n="runSimulation">Lancer</button>
+                <button id="btn-clear" type="button" class="btn ghost" data-i18n="clearResults">Réinitialiser</button>
+                <button id="btn-export-csv" type="button" class="btn" data-i18n="downloadCSV">Télécharger CSV</button>
+                <button id="btn-export-xls" type="button" class="btn" data-i18n="downloadExcel">Télécharger Excel</button>
+              </div>
+            </form>
+            <div class="table-scroller" style="margin-top:12px;">
+              <table id="sim-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colUpgrade">#</th>
+                    <th data-i18n="colFromStar">De</th>
+                    <th data-i18n="colToStar">À</th>
+                    <th data-i18n="colSuccessPct">Réussite %</th>
+                    <th data-i18n="colMultiplier">Multiplicateur</th>
+                    <th data-i18n="colResult">Résultat</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/js/translations.js?v=20251035"></script>
+    <script src="assets/js/pet-data.js"></script>
+    <script src="assets/js/app-fixed.js?v=20251032"></script>
+    <script src="assets/js/star-sim.js?v=20251032" defer></script>
+  </body>
+</html>

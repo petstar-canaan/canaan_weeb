@@ -24,16 +24,10 @@
         "en": "Ruby"
       }
     },
-    "crystal": {
-      "icon": "assets/images/materials/crystal.png",
-      "translations": {
-        "en": "Crystal"
-      }
-    },
     "white_pearl": {
       "icon": "assets/images/materials/white_pearl.png",
       "translations": {
-        "en": "White Pearl"
+        "en": "Pearl White"
       }
     },
     "iron": {
@@ -51,7 +45,7 @@
     "meteoric_metal": {
       "icon": "assets/images/materials/meteoric_metal.png",
       "translations": {
-        "en": "Meteoric Metal"
+        "en": "Meteorite Metal"
       }
     },
     "silver": {
@@ -75,7 +69,7 @@
     "beryl": {
       "icon": "assets/images/materials/beryl.png",
       "translations": {
-        "en": "Beryl"
+        "en": "Beryo (Emerald)"
       }
     },
     "magic_cloth": {
@@ -90,24 +84,6 @@
         "en": "Black Pearl"
       }
     },
-    "dragon_whisker": {
-      "icon": "assets/images/materials/dragon_whisker.png",
-      "translations": {
-        "en": "Dragon Whisker"
-      }
-    },
-    "jade": {
-      "icon": "assets/images/materials/jade.png",
-      "translations": {
-        "en": "Jade"
-      }
-    },
-    "magic_branch": {
-      "icon": "assets/images/materials/magic_branch.png",
-      "translations": {
-        "en": "Magic Branch"
-      }
-    },
     "silk": {
       "icon": "assets/images/materials/silk.png",
       "translations": {
@@ -117,13 +93,7 @@
     "dark_jade": {
       "icon": "assets/images/materials/dark_jade.png",
       "translations": {
-        "en": "Dark Jade"
-      }
-    },
-    "rama_wood": {
-      "icon": "assets/images/materials/rama_wood.png",
-      "translations": {
-        "en": "Rama Wood"
+        "en": "Dark Jade Skeleton"
       }
     }
   },
@@ -166,10 +136,6 @@
       "Goradora",
       "Helven"
     ],
-    "crystal": [
-      "Kazan",
-      "Helven"
-    ],
     "white_pearl": [
       "Goradora",
       "Helven"
@@ -208,18 +174,6 @@
       "Karugarner",
       "Helven"
     ],
-    "dragon_whisker": [
-      "Karugarner",
-      "Kartal Peninsula"
-    ],
-    "jade": [
-      "Felyas"
-    ],
-    "magic_branch": [
-      "Karugarner",
-      "Felyas",
-      "Helven"
-    ],
     "silk": [
       "Karugarner",
       "Kazan"
@@ -227,9 +181,6 @@
     "dark_jade": [
       "Goradora",
       "Felyas"
-    ],
-    "rama_wood": [
-      "Kazan"
     ]
   }
 }

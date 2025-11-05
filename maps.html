@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cartes des Instances • Canaan</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <title data-i18n="pageTitleMaps">Cartes des instances - Canaan</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20251034" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script defer src="assets/js/translations.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/translations.js?v=20251035"></script>
+  <script defer src="assets/js/app-fixed.js?v=20251032"></script>
   <link rel="icon" href="assets/images/favicon.png" />
-  <meta name="robots" content="noindex" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#0b0b0b" />
 </head>
 <body>
   <div class="layout">
@@ -32,55 +28,26 @@
     <a href="comment_jouer.html" class="nav-link" data-i18n="navHowToPlay">Comment jouer</a>
   </nav>
 </aside>
-
     <main class="main-area">
       <header class="top-bar">
   <div class="top-left">
-    <span class="site-title" data-i18n="siteTitle">Atlas des Fusions de Canaan</span>
+    <span class="site-title" data-i18n="headerMaps">Cartes des instances</span>
   </div>
   <div class="top-right">
     <div class="language-switcher" id="language-switcher">
       <button type="button" class="language-current" id="language-current">
-        <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau français" />
-        <span class="label">Français</span>
+        <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau fran&ccedil;ais" />
+        <span class="label">Fran&ccedil;ais</span>
         <span class="chevron">&#x25BE;</span>
       </button>
       <ul class="language-options" id="language-options"></ul>
     </div>
   </div>
 </header>
-
       <section class="map-section">
-        <h2>Cartes des instances</h2>
-        <p>Choisissez une carte pour lagrandir.</p>
-
-        <div class="map-gallery">
-          <figure class="map-card">
-            <img src="assets/images/maps/marais.png" alt="Marais">
-            <figcaption>Marais</figcaption>
-          </figure>
-          <figure class="map-card">
-            <img src="assets/images/maps/palais_barbare.png" alt="Palais Barbare">
-            <figcaption>Palais Barbare</figcaption>
-          </figure>
-          <figure class="map-card">
-            <img src="assets/images/maps/phelias.png" alt="Phelias">
-            <figcaption>Phelias</figcaption>
-          </figure>
-          <figure class="map-card">
-            <img src="assets/images/maps/shougan.png" alt="Shougan">
-            <figcaption>Shougan</figcaption>
-          </figure>
-          <figure class="map-card">
-            <img src="assets/images/maps/ta.png" alt="Tour Ancestrale">
-            <figcaption>Tour Ancestrale</figcaption>
-          </figure>
-          <figure class="map-card">
-            <img src="assets/images/maps/valey.png" alt="Valey">
-            <figcaption>Valey</figcaption>
-          </figure>
-        </div>
-
+        <h2 data-i18n="mapsHeading">Cartes des instances</h2>
+        <p data-i18n="mapsDescription">Choisissez une carte pour l&#39;agrandir.</p>
+        <div class="cards-container" id="map-gallery"></div>
         <div class="map-modal" id="mapModal">
           <span class="map-modal-close">&times;</span>
           <img id="mapModalImg" alt="">
@@ -89,23 +56,6 @@
       </section>
     </main>
   </div>
+  <script src="assets/js/map-gallery.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

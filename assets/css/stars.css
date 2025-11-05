@@ -1,0 +1,27 @@
+/* Stars data pages and tables */
+.stars-section { padding: 24px 48px 60px; }
+
+.table-card { background: rgba(12, 42, 48, 0.85); border: 1px solid rgba(255,179,71,0.25); border-radius: 16px; box-shadow: 0 18px 36px rgba(5,18,24,0.55); }
+.table-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px; border-bottom: 1px solid rgba(255,179,71,0.18); }
+.btn-group .btn { margin-left: 8px; }
+
+.table-scroller { width: 100%; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; color: #eef7ff; }
+.data-table thead th { text-align: left; padding: 12px 16px; background: rgba(11,38,45,0.9); position: sticky; top: 0; cursor: pointer; user-select: none; }
+.data-table tbody td { padding: 12px 16px; border-top: 1px solid rgba(255,179,71,0.15); }
+
+/* Align star-sim columns consistently */
+#sim-table th, #sim-table td { vertical-align: middle; }
+#sim-table th:nth-child(1), #sim-table td:nth-child(1) { text-align: right; width: 56px; }
+#sim-table th:nth-child(2), #sim-table td:nth-child(2) { text-align: center; width: 72px; }
+#sim-table th:nth-child(3), #sim-table td:nth-child(3) { text-align: center; width: 72px; }
+#sim-table th:nth-child(4), #sim-table td:nth-child(4) { text-align: right; width: 120px; font-variant-numeric: tabular-nums; }
+#sim-table th:nth-child(5), #sim-table td:nth-child(5) { text-align: right; width: 120px; font-variant-numeric: tabular-nums; }
+#sim-table th:nth-child(6), #sim-table td:nth-child(6) { text-align: center; width: 120px; }
+.data-table thead th.sort-asc::after { content: " ▲"; }
+.data-table thead th.sort-desc::after { content: " ▼"; }
+
+@media (max-width: 720px) {
+  .stars-section { padding: 18px 20px 40px; }
+  .table-actions { justify-content: stretch; flex-wrap: wrap; }
+}

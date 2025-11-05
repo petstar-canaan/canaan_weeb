@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="pageTitleFusionSim">Simulation de fusion – Canaan</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=20251032">
+    <link rel="stylesheet" href="assets/css/fusion-sim.css?v=20251034">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon_32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon_192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon_192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="side-nav">
+        <a href="index.html" class="brand-link">
+          <div class="brand">
+            <img src="assets/images/logo.png" alt="Canaan logo" class="brand-icon">
+            <span class="brand-mark">CANAAN</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="fusion.html" class="nav-link" data-i18n="navFusion">Tables de fusion</a>
+          <a href="maps.html" class="nav-link" data-i18n="navMaps">Cartes des instances</a>
+          <a href="materials.html" class="nav-link" data-i18n="navMaterials">Mat&eacute;riaux</a>
+          <a href="fusion-sim.html" class="nav-link is-active" data-i18n="navFusionSim">Simulation de Fusion</a>
+          <a href="comment_jouer.html" class="nav-link" data-i18n="navHowToPlay">Comment jouer</a>
+        </nav>
+      </aside>
+      <main class="main-area">
+        <header class="top-bar">
+          <div class="top-left">
+            <span class="site-title" data-i18n="headerFusionSim">Simulation de fusion</span>
+          </div>
+          <div class="top-right">
+            <div class="language-switcher" id="language-switcher">
+              <button type="button" class="language-current" id="language-current">
+                <img class="flag" src="assets/images/flags/fr.svg" alt="Drapeau fran&ccedil;ais" />
+                <span class="label">Fran&ccedil;ais</span>
+                <span class="chevron">&#x25BE;</span>
+              </button>
+              <ul class="language-options" id="language-options"></ul>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero hero--compact">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 data-i18n="fusionSimTitle">Simulation de Fusion</h1>
+            <p data-i18n="fusionSimDescription">Reproduit l'interface de fusion du jeu pour simuler les probabilités, coûts et résultats (aucune ressource consommée).</p>
+          </div>
+        </section>
+
+        <section class="fusion-sim-section">
+          <div class="fusion-sim-grid">
+            <div class="fusion-board" aria-label="Fusion board">
+              <div class="fusion-ring" aria-hidden="true"></div>
+              <svg class="fusion-links" aria-hidden="true"></svg>
+
+              <div id="result-banner" class="result-banner" role="status" aria-live="polite"></div>
+
+              <div class="pet-main" aria-label="Main pet: Fat Duck">
+                <img src="assets/images/fusion/fat_duck.png" alt="Fat Duck" onerror="this.onerror=null;this.src='assets/images/fusion/fat_duck.png';">
+              </div>
+
+              <div class="pet-slot slot-top" aria-label="Material pet: Android 13">
+                <img src="assets/images/fusion/android_13.png" alt="Android 13" onerror="this.onerror=null;this.src='assets/images/fusion/android_s1.png';">
+              </div>
+              <div class="pet-slot slot-right" aria-label="Material pet: Android 13">
+                <img src="assets/images/fusion/android_13.png" alt="Android 13" onerror="this.onerror=null;this.src='assets/images/fusion/android_s1.png';">
+              </div>
+              <div class="pet-slot slot-bottom" aria-label="Material pet: Android 13">
+                <img src="assets/images/fusion/android_13.png" alt="Android 13" onerror="this.onerror=null;this.src='assets/images/fusion/android_s1.png';">
+              </div>
+              <div class="pet-slot slot-left" aria-label="Material pet: Android 13">
+                <img src="assets/images/fusion/android_13.png" alt="Android 13" onerror="this.onerror=null;this.src='assets/images/fusion/android_s1.png';">
+              </div>
+
+              <div class="stone-slot" aria-label="Black Fusion Stone" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);">
+                <img src="assets/images/fusion/black_fusion_stone.png" alt="Black Fusion Stone" onerror="this.onerror=null;this.classList.add('img-fallback');this.alt='Black Fusion Stone';">
+              </div>
+              <div class="stone-caption" aria-hidden="true"> <span data-i18n="materialIntegration">Material integration</span> </div>
+
+              <div class="success-rate">
+                <label for="rate" data-i18n="fusionRate">Success Rate</label>
+                <div class="rate-inputs">
+                  <input id="rate" type="range" min="0" max="100" step="0.1" value="50">
+                  <input id="rate-number" type="number" min="0" max="100" step="0.1" value="50" aria-label="Success rate number">
+                  <span class="rate-suffix">%</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="fusion-panel">
+              <div class="panel-group">
+                <div class="panel-row">
+                  <label for="unit-cost" data-i18n="unitCost">Unit cost</label>
+                  <input id="unit-cost" type="number" min="0" step="1" value="100">
+                  <span class="currency">Gold</span>
+                </div>
+                <div class="panel-actions">
+                  <button id="btn-fuse" class="btn fuse-green" data-i18n="fusionButton">Fusionner</button>
+                  <button id="btn-auto-10" class="btn" data-i18n="autoFusion10">Auto ×10</button>
+                  <button id="btn-auto-100" class="btn" data-i18n="autoFusion100">Auto ×100</button>
+                  <button id="btn-reset" class="btn ghost" data-i18n="resetButton">Reset</button>
+                  <button id="btn-cancel" class="btn cancel-red" data-i18n="cancelButton">Annuler</button>
+                </div>
+                <div class="panel-export">
+                  <label for="export-format" data-i18n="exportFormat">Format</label>
+                  <select id="export-format" aria-label="Export format">
+                    <option value="csv">CSV</option>
+                    <option value="xls">Excel</option>
+                  </select>
+                  <button id="btn-export" class="btn" data-i18n="exportButton">📥 Exporter</button>
+                </div>
+              </div>
+
+              <div class="stats">
+                <div class="stat"><span data-i18n="attempts">Tentatives</span><strong id="stat-attempts">0</strong></div>
+                <div class="stat"><span data-i18n="successes">Réussites</span><strong id="stat-successes">0</strong></div>
+                <div class="stat"><span data-i18n="failures">Échecs</span><strong id="stat-failures">0</strong></div>
+                <div class="stat"><span data-i18n="globalRate">Taux global</span><strong id="stat-global">0%</strong></div>
+                <div class="stat"><span data-i18n="totalCost">Coût total</span><strong id="stat-total">0</strong><span class="currency"> Gold</span></div>
+              </div>
+
+              <div id="result-toast" class="panel-toast" role="status" aria-live="polite"></div>
+
+              <div class="summary-card">
+                <div class="results-summary">
+                  <div class="badge"><span data-i18n="totalAttempts">Total tentatives</span><strong id="sum-attempts">0</strong></div>
+                  <div class="badge"><span data-i18n="totalSuccesses">Total réussites</span><strong id="sum-successes">0</strong></div>
+                  <div class="badge"><span data-i18n="totalFailures">Total échecs</span><strong id="sum-failures">0</strong></div>
+                  <div class="badge"><span data-i18n="globalRateShort">Taux global</span><strong id="sum-rate">0%</strong></div>
+                </div>
+              </div>
+            </aside>
+            <section class="history-section">
+              <div class="history-card">
+                <div class="history-scroller">
+                  <table class="results-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="fusionColAttempt">#</th>
+                        <th data-i18n="fusionColResult">Résultat</th>
+                        <th data-i18n="fusionColChance">Chance choisie</th>
+                        <th data-i18n="fusionColCostPerTry">Coût/essai</th>
+                        <th data-i18n="fusionColTotalCost">Coût total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="results-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Order matters -->
+    <script src="assets/js/translations.js?v=20251035"></script>
+    <script src="assets/js/pet-data.js"></script>
+    <script src="assets/js/app-fixed.js?v=20251032"></script>
+    <script src="assets/js/fusion-sim.js?v=20251032" defer></script>
+  </body>
+</html>
