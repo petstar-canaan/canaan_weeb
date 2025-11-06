@@ -9,8 +9,9 @@ CREATE TABLE IF NOT EXISTS familiers (
   classe VARCHAR(50),
   icone VARCHAR(255),
   rarete VARCHAR(50),
-  description TEXT
-);
+  description TEXT,
+  UNIQUE KEY uq_familiers_nom (nom)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- === Table des matériaux ===
 CREATE TABLE IF NOT EXISTS materiaux (
@@ -18,8 +19,9 @@ CREATE TABLE IF NOT EXISTS materiaux (
   nom VARCHAR(100) NOT NULL,
   icone VARCHAR(255),
   ville VARCHAR(100),
-  rarete VARCHAR(50)
-);
+  rarete VARCHAR(50),
+  UNIQUE KEY uq_materiaux_nom (nom)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- === Table des instances ===
 CREATE TABLE IF NOT EXISTS instances (
@@ -27,8 +29,9 @@ CREATE TABLE IF NOT EXISTS instances (
   nom VARCHAR(100) NOT NULL,
   image VARCHAR(255),
   niveau INT,
-  description TEXT
-);
+  description TEXT,
+  UNIQUE KEY uq_instances_nom (nom)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- === Table des liaisons ===
 CREATE TABLE IF NOT EXISTS liaisons (
@@ -37,8 +40,9 @@ CREATE TABLE IF NOT EXISTS liaisons (
   id_materiau INT,
   quantite INT DEFAULT 1,
   FOREIGN KEY (id_familier) REFERENCES familiers(id),
-  FOREIGN KEY (id_materiau) REFERENCES materiaux(id)
-);
+  FOREIGN KEY (id_materiau) REFERENCES materiaux(id),
+  UNIQUE KEY uq_liaisons_f_m (id_familier, id_materiau)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Indexes for faster lookups
 CREATE INDEX IF NOT EXISTS idx_familiers_nom ON familiers (nom);

@@ -106,18 +106,5 @@
     <script src="assets/js/translations.js?v=20251035"></script>
     <script src="assets/js/pet-data.js"></script>
     <script src="assets/js/app-fixed.js?v=20251032"></script>
-    <script>
-    setTimeout(function(){
-      if(!document.querySelector('.action-bar')){
-        const e=new Event('DOMContentLoaded');
-        document.dispatchEvent(e);
-      }
-    }, 500);
-    setTimeout(function(){
-      if(!document.querySelector('.action-bar')){
-        window.location.reload();
-      }
-    }, 2000);
-    </script>
   </body>
 </html>

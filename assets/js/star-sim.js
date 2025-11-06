@@ -36,6 +36,12 @@
     for(let i=0;i<=20;i++){ const opt=document.createElement('option'); opt.value=String(i); opt.textContent=String(i); sel.appendChild(opt); }
   }
 
+  function populateTarget(){
+    const sel = $('#target-star'); if (!sel) return;
+    sel.innerHTML='';
+    for(let i=0;i<=20;i++){ const opt=document.createElement('option'); opt.value=String(i); opt.textContent=String(i); if(i===20) opt.selected=true; sel.appendChild(opt); }
+  }
+
   function getRateFor(from){
     const rec = rateMap.get(`${from}->${from+1}`);
     return rec ? { pct: rec.success, mul: rec.multiplier } : { pct: 0, mul: 1 };
@@ -96,11 +102,17 @@
 
   function runSim(){
     const count = Math.max(1, Math.min(10000, Number($('#upgrades-count').value)||1));
-    for(let i=0;i<count;i++) { simulateOne(); if (state.cur >= 20) break; }
+    const targetStar = Math.max(0, Math.min(20, Number($('#target-star')?.value)||20));
+    for(let i=0;i<count;i++) { 
+      simulateOne(); 
+      // Arrêt si l'étoile désirée est atteinte ou si on atteint 20 étoiles
+      if (state.cur >= targetStar) break;
+    }
   }
 
   function wire(){
     populateStart();
+    populateTarget();
     // initialize state.cur and keep in sync with selector
     const startSel = $('#start-star');
     state.cur = Number(startSel?.value)||0;
